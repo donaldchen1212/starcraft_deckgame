@@ -49,41 +49,41 @@ terran_32,TERRAN,0,RARE,3,泰坦機甲踩踏,2,0,ARMOR_BONUS_DMG,14,3,22,造成 
 terran_33,TERRAN,0,EPIC,2,電磁軌道狙擊,2,0,PIERCE,17,4,0,無視防禦造成 {V} 點真實傷害！
 terran_34,TERRAN,0,COMMON,2,精準空投補給,1,1,DRAW_ARMOR,6,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
 terran_35,TERRAN,0,COMMON,3,聯邦榮耀衝鋒,1,0,DMG_DRAW_ARMOR,8,2,5,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
-zerg_1,ZERG,1,COMMON,3,蟲群突襲,1,0,DMG_TOKEN,4,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
-zerg_token,TOKEN,1,COMMON,2,異化蟲,0,1,DMG,3,2,0,消耗。造成 {V} 點傷害。
-zerg_2,ZERG,1,COMMON,3,幾丁質甲殼,1,0,ARMOR_HEAL,5,2,3,獲得 {V} 裝甲，回復 {E} 生命。
-zerg_3,ZERG,1,RARE,2,菌毯吞噬,1,0,CONSUME_ARMOR,4,2,2,消耗手牌所有異化蟲，每張獲2晶礦與{V}甲。
-zerg_4,ZERG,1,COMMON,3,毒爆蟲自爆,1,1,DMG,16,4,0,消耗。造成 {V} 點高爆傷害。
+zerg_1,ZERG,1,COMMON,3,蟲群突襲,1,0,DMG_TOKEN,6,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
+zerg_token,TOKEN,1,COMMON,2,異化蟲,0,1,DMG,4,2,0,消耗。造成 {V} 點傷害。
+zerg_2,ZERG,1,COMMON,3,酸液利爪,1,0,DMG_ARMOR,5,2,5,造成 {V} 點傷害並獲得 {E} 點裝甲。
+zerg_3,ZERG,1,RARE,2,菌毯吞噬,1,0,CONSUME_ARMOR,5,2,2,消耗手牌所有異化蟲，每張獲2晶礦與{V}甲。
+zerg_4,ZERG,1,COMMON,3,毒爆蟲自爆,1,1,DMG,18,4,0,消耗。造成 {V} 點高爆破盾傷害。
 zerg_5,ZERG,0,RARE,2,蟲后注卵,1,0,SPAWN,3,1,0,將 {V} 張 0 費「異化蟲」加入手牌。
-zerg_6,ZERG,0,EPIC,2,蟲群之怒,2,0,HAND_DMG,4,1,0,手牌每有 1 張牌，造成 {V} 傷害。
-zerg_7,ZERG,0,COMMON,3,飛龍刃蟲彈射,1,0,MULTI_DRAW,5,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
-zerg_8,ZERG,0,COMMON,3,刺蛇酸液齊射,1,0,ARMOR_BONUS_DMG,9,2,15,造成 {V} 傷(敵有甲則 {E} 傷)。
-zerg_9,ZERG,0,RARE,2,寄生王蟲空襲,2,0,DMG_TOKEN,10,4,2,造成 {V} 傷，獲 2 張「異化蟲」。
-zerg_10,ZERG,0,RARE,2,蟲后輸血進化,1,0,CONSUME_HEAL,4,2,0,消耗手牌所有異化蟲，每張回 {V} 血。
+zerg_6,ZERG,0,EPIC,2,蟲群之怒,2,0,HAND_DMG,5,1,0,手牌每有 1 張牌，造成 {V} 傷害。
+zerg_7,ZERG,0,COMMON,3,飛龍刃蟲彈射,1,0,MULTI_DRAW,6,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
+zerg_8,ZERG,0,COMMON,3,刺蛇酸液齊射,1,0,ARMOR_BONUS_DMG,9,3,20,造成 {V} 傷(敵有甲則 {E} 傷)。
+zerg_9,ZERG,0,RARE,2,寄生王蟲空襲,2,0,DMG_TOKEN,12,4,2,造成 {V} 傷，獲 2 張「異化蟲」。
+zerg_10,ZERG,0,RARE,2,蟲后輸血進化,1,0,CONSUME_HEAL,5,2,0,消耗手牌所有異化蟲，每張回 {V} 血。
 zerg_11,ZERG,0,COMMON,3,蟑螂酸液再生,1,0,ARMOR_HEAL,6,2,4,獲得 {V} 裝甲並回復 {E} 生命。
-zerg_12,ZERG,0,EPIC,2,雷獸巨鎌衝撞,3,0,DMG_ARMOR,20,5,10,造成 {V} 傷害並獲得 {E} 裝甲。
-zerg_13,ZERG,0,RARE,2,潛伏者地刺伏擊,2,0,PIERCE,14,4,0,無視防禦造成 {V} 點真實傷害！
-zerg_14,ZERG,0,RARE,2,飛蛇麻痺毒雲,1,0,EMP,8,3,0,摧毀敵方護盾裝甲並造成 {V} 傷害。
-zerg_15,ZERG,0,RARE,2,蟲群宿主孵化,2,1,SIEGE,7,3,0,永續(消耗)。每回合結束造成 {V} 傷害。
-zerg_16,ZERG,0,COMMON,3,腐化飛蟲酸液,2,0,DMG_DRAW_ARMOR,11,3,6,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
+zerg_12,ZERG,0,EPIC,2,雷獸巨鎌衝撞,3,0,DMG_ARMOR,22,5,12,造成 {V} 傷害並獲得 {E} 裝甲。
+zerg_13,ZERG,0,COMMON,2,潛伏者地刺伏擊,2,0,PIERCE,15,4,0,無視防禦造成 {V} 點真實傷害！
+zerg_14,ZERG,0,COMMON,2,飛蛇麻痺毒雲,1,0,EMP,10,3,0,摧毀敵方護盾裝甲並造成 {V} 傷害。
+zerg_15,ZERG,0,RARE,2,蟲群宿主孵化,2,1,SIEGE,8,3,0,永續(消耗)。每回合結束造成 {V} 傷害。
+zerg_16,ZERG,0,COMMON,3,腐化飛蟲酸液,2,0,DMG_DRAW_ARMOR,12,3,6,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
 zerg_17,ZERG,0,COMMON,2,感染者神經增生,1,1,DRAW_ENERGY,2,1,1,消耗。抽 {V} 張牌並獲得 1 晶礦。
-zerg_18,ZERG,0,COMMON,3,異化蟲腎上腺素,1,0,DMG_TOKEN,6,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
-zerg_19,ZERG,0,RARE,3,破壞者腐蝕膽汁,2,0,ARMOR_BONUS_DMG,13,3,22,造成 {V} 傷(敵有甲則 {E} 傷)。
+zerg_18,ZERG,0,COMMON,3,異化蟲腎上腺素,1,0,DMG_TOKEN,7,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
+zerg_19,ZERG,0,RARE,3,破壞者腐蝕膽汁,2,0,ARMOR_BONUS_DMG,14,3,26,造成 {V} 傷(敵有甲則 {E} 傷)。
 zerg_20,ZERG,0,COMMON,2,蟲苔腫瘤擴張,1,0,SPAWN,2,1,0,將 {V} 張 0 費「異化蟲」加入手牌。
 zerg_21,ZERG,0,COMMON,3,孵化池突變,1,0,ARMOR_NEXTDRAW,6,2,1,獲得 {V} 裝甲，下回合多抽 1 牌。
-zerg_22,ZERG,0,COMMON,3,脊針爬行蟲,1,0,DMG_ARMOR,7,2,5,造成 {V} 傷害並獲得 {E} 裝甲。
+zerg_22,ZERG,0,COMMON,3,脊針爬行蟲,1,0,DMG_ARMOR,8,2,5,造成 {V} 傷害並獲得 {E} 裝甲。
 zerg_23,ZERG,0,COMMON,3,孢子爬行蟲,1,0,ARMOR_SHIELD,6,2,3,獲得 {V} 裝甲與 {E} 護盾。
-zerg_24,ZERG,0,EPIC,2,利維坦酸液雨,3,0,MULTI_DRAW,11,3,2,造成 {V} 傷害 2 次，抽 1 張牌。
+zerg_24,ZERG,0,EPIC,2,利維坦酸液雨,3,0,MULTI_DRAW,12,3,2,造成 {V} 傷害 2 次，抽 1 張牌。
 zerg_25,ZERG,0,COMMON,2,王蟲運輸空投,1,1,DRAW_ARMOR,5,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
 zerg_26,ZERG,0,RARE,2,擬態幼蟲滲透,0,0,STIM,1,0,2,失去 {E} 生命，獲 1 晶礦並抽 1 牌。
-zerg_27,ZERG,0,COMMON,2,坑道蟲奇襲,2,0,DMG_DRAW,13,3,2,造成 {V} 點傷害，並抽 2 牌。
-zerg_28,ZERG,0,EPIC,2,兇猛雷獸踐踏,3,0,DMG,27,6,0,造成 {V} 點巨獸踐踏傷害！
-zerg_29,ZERG,0,RARE,2,劇毒爆蟲滾動,2,1,DMG,22,5,0,消耗。造成 {V} 點毀滅酸液爆破！
-zerg_30,ZERG,0,COMMON,3,飛龍螺旋突擊,1,0,MULTI_ARMOR,4,1,4,造成 {V} 傷害 2 次，獲 {E} 裝甲。
-zerg_31,ZERG,0,COMMON,3,刺蛇密集穿刺,2,0,MULTI_DRAW,8,2,2,造成 {V} 傷害 2 次，抽 1 張牌。
-zerg_32,ZERG,0,EPIC,2,蟲群狂熱基因,2,0,HAND_DMG,5,1,0,手牌每有 1 張牌，造成 {V} 傷害。
+zerg_27,ZERG,0,COMMON,2,坑道蟲奇襲,2,0,DMG_DRAW,14,3,2,造成 {V} 點傷害，並抽 2 牌。
+zerg_28,ZERG,0,EPIC,2,兇猛雷獸踐踏,3,0,DMG,28,6,0,造成 {V} 點巨獸踐踏傷害！
+zerg_29,ZERG,0,RARE,2,劇毒爆蟲滾動,2,1,EMP,20,5,0,消耗。摧毀敵方護盾裝甲並造成 {V} 爆破傷！
+zerg_30,ZERG,0,COMMON,3,飛龍螺旋突擊,1,0,MULTI_ARMOR,5,1,4,造成 {V} 傷害 2 次，獲 {E} 裝甲。
+zerg_31,ZERG,0,COMMON,3,刺蛇密集穿刺,2,0,MULTI_DRAW,9,2,2,造成 {V} 傷害 2 次，抽 1 張牌。
+zerg_32,ZERG,0,EPIC,2,蟲群狂熱基因,2,0,HAND_DMG,6,1,0,手牌每有 1 張牌，造成 {V} 傷害。
 zerg_33,ZERG,0,COMMON,3,異蟲再生外殼,1,0,ARMOR_HEAL,7,2,5,獲得 {V} 裝甲，回復 {E} 生命。
-zerg_34,ZERG,0,EPIC,2,主宰精神衝擊,2,0,PIERCE,16,4,0,無視防禦造成 {V} 點真實傷害！
+zerg_34,ZERG,0,EPIC,2,主宰精神衝擊,2,0,PIERCE,18,4,0,無視防禦造成 {V} 點真實傷害！
 zerg_35,ZERG,0,RARE,2,蟲巢終極進化,2,1,HEAL_DRAW,15,4,1,消耗。回復 {V} 生命並抽 1 牌。
 protoss_1,PROTOSS,1,COMMON,3,幽能光刃,1,0,DMG,7,2,0,造成 {V} 點傷害。
 protoss_2,PROTOSS,1,COMMON,3,護盾充能器,1,0,SHIELD,5,2,0,恢復 {V} 點跨回合電漿護盾。
