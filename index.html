@@ -161,8 +161,14 @@ function applyAllCSVData() {
   }
   if (loadedFiles['cards.csv']) {
     DB.cards = {};
-    splitCSVRows(loadedFiles['cards.csv']).forEach(([id, faction, st, rar, mlv, name, cost, exh, eff, base, step, ext, desc]) => {
-      DB.cards[id] = { id, faction, isStarter: st === '1', rarity: rar || 'COMMON', maxLv: +mlv, name, cost: +cost, exhaust: exh === '1', effect: eff, base: +base, step: +step, extra: +ext, desc };
+    splitCSVRows(loadedFiles['cards.csv']).forEach(cols => {
+      if (cols.length >= 13) {
+        const [id, faction, st, rar, mlv, name, cost, exh, eff, base, step, ext, desc] = cols;
+        DB.cards[id] = { id, faction, isStarter: st === '1', rarity: rar || 'COMMON', maxLv: +mlv, name, cost: +cost, exhaust: exh === '1', effect: eff, base: +base, step: +step, extra: +ext, desc };
+      } else {
+        const [id, faction, st, mlv, name, cost, exh, eff, base, step, ext, desc] = cols;
+        DB.cards[id] = { id, faction, isStarter: st === '1', rarity: 'COMMON', maxLv: +mlv, name, cost: +cost, exhaust: exh === '1', effect: eff, base: +base, step: +step, extra: +ext, desc };
+      }
     });
   }
   if (loadedFiles['relics.csv']) {
@@ -272,7 +278,8 @@ function createCardObj(id, lv = 0) { const b = DB.cards[id]; return { id: b.id, 
 function getCardDisplayName(c) {
   const b = DB.cards[c.id];
   const rTag = b.rarity === 'EPIC' ? '🟪[史詩] ' : (b.rarity === 'RARE' ? '🟦[稀有] ' : '');
-  const lvTag = b.maxLv <= 1 ? '' : (c.lv > 0 ? ` +${c.lv} (Lv.${c.lv+1}/${b.maxLv})` : ` (Lv.1/${b.maxLv})`);
+  const noLv = b.maxLv <= 1 || isNaN(b.maxLv) || c.id === 'zerg_token' || c.id === 'curse_parasite';
+  const lvTag = noLv ? '' : (c.lv > 0 ? ` +${c.lv} (Lv.${c.lv+1}/${b.maxLv})` : ` (Lv.1/${b.maxLv})`);
   return `${rTag}${b.name}${lvTag}`;
 }
 function log(msg) { const el = document.getElementById('log'); if (el) el.innerHTML = `<div>> ${msg}</div>` + el.innerHTML; }
