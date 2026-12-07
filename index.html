@@ -432,8 +432,12 @@ function doRestHeal() { healPlayer(Math.floor(state.player.maxHp * ((DB.config.R
 function openUpgradeModal(src) { state.upgradeSource = src; if (src === 'SHOP' && state.player.gold < state.shopUpgradeCost) return; openDeckModal('UPGRADE'); }
 
 function openShop(isRefresh = false) {
-  hideAllScreens(); document.getElementById('shop-screen').style.display = 'block';
-  if (!isRefresh) state.shopRefreshCost = DB.config.SHOP_REFRESH_COST || 20;
+  hideAllScreens();
+  document.getElementById('shop-screen').style.display = 'block';
+  if (!isRefresh) {
+    state.shopRefreshCost = DB.config.SHOP_REFRESH_COST || 20;
+    state.shopUpgradeCost = DB.config.SHOP_UPG_COST || 45;
+  }
   document.getElementById('shop-gold').innerText = state.player.gold;
   document.getElementById('shop-refresh-cost').innerText = state.shopRefreshCost;
   document.getElementById('shop-upgrade-cost').innerText = state.shopUpgradeCost;
@@ -444,12 +448,23 @@ function openShop(isRefresh = false) {
   document.getElementById('shop-upgrade-btn').disabled = state.player.gold < state.shopUpgradeCost || upgList.length === 0;
   document.getElementById('shop-remove-btn').disabled = state.player.gold < state.removeCost || state.masterDeck.length <= 5;
 
-  const stock = Object.values(DB.cards).filter(c => (c.faction === state.factionCode || c.faction === 'NEUTRAL') && !c.isStarter).sort(() => Math.random() - 0.5).slice(0, 3);
-  const el = document.getElementById('shop-cards'); el.innerHTML = '';
+  const stock = Object.values(DB.cards)
+    .filter(c => (c.faction === state.factionCode || c.faction === 'NEUTRAL') && !c.isStarter)
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 3);
+  const el = document.getElementById('shop-cards');
+  el.innerHTML = '';
   const minP = DB.config.SHOP_CARD_MIN || 35, maxP = DB.config.SHOP_CARD_MAX || 55;
+
   stock.forEach(c => {
-    const p = minP + Math.floor(Math.random() * (maxP - minP + 1)), o = createCardObj(c.id, 0);
-    el.innerHTML += `<div class="modal-card"><div class="card-title">${getCardDisplayName(o)} <span class="card-cost">${c.cost}💎</span></div><div class="card-desc">${getCardDesc(o)}</div><button class="btn-main" style="text-align:center;margin-bottom:0;" onclick="buyShopCard('${c.id}',${p},this)" ${state.player.gold < p ? 'disabled' : ''}>購買 (${p}🪙)</button></div>`;
+    const p = minP + Math.floor(Math.random() * (maxP - minP + 1));
+    const o = createCardObj(c.id, 0);
+    el.innerHTML += `
+      <div class="modal-card">
+        <div class="card-title">${getCardDisplayName(o)} <span class="card-cost">${c.cost}💎</span></div>
+        <div class="card-desc">${getCardDesc(o)}</div>
+        <button class="btn-main" style="text-align:center;margin-bottom:0;" onclick="buyShopCard('${c.id}',${p},this)" ${state.player.gold < p ? 'disabled' : ''}>購買 (${p}🪙)</button>
+      </div>`;
   });
 }
 
