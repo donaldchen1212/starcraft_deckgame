@@ -230,7 +230,12 @@ function renderFactionButtons() {
 function getCardDesc(cObj) {
   const b = DB.cards[cObj.id];
   const v = b.base + cObj.lv * b.step;
-  const e = (b.effect === 'ENERGY_SELFHP' || b.effect === 'STIM') ? Math.max(0, b.extra - cObj.lv) : (b.extra + cObj.lv * Math.max(1, Math.floor(b.step / 2)));
+  let e = (b.effect === 'ENERGY_SELFHP' || b.effect === 'STIM')
+    ? Math.max(0, b.extra - cObj.lv)
+    : (b.extra + cObj.lv * Math.max(1, Math.floor(b.step / 2)));
+  if (b.effect === 'DMG_TOKEN') {
+    e = b.extra + cObj.lv;
+  }
   return b.desc.replace('{V}', v).replace('{E}', e);
 }
 
@@ -258,7 +263,7 @@ function executeCardEffect(cardObj) {
   else if (ef === 'MULTI_ARMOR') { dealDamageToEnemy(v); dealDamageToEnemy(v); gainPlayerArmor(e); }
   else if (ef === 'MULTI_DRAW') { dealDamageToEnemy(v); dealDamageToEnemy(v); drawCards(1); }
   else if (ef === 'MULTI_SHIELD') { dealDamageToEnemy(v); dealDamageToEnemy(v); state.player.shield += e; }
-  else if (ef === 'DMG_TOKEN') { dealDamageToEnemy(v); for (let i = 0; i < b.extra; i++) addCardToHand('zerg_token'); }
+  else if (ef === 'DMG_TOKEN') { dealDamageToEnemy(v); const cnt = b.extra + lv; for (let i = 0; i < cnt; i++) addCardToHand('zerg_token'); }
   else if (ef === 'SPAWN') { for (let i = 0; i < v; i++) addCardToHand('zerg_token'); }
   else if (ef === 'HAND_DMG') { const h = state.hand.length; for (let i = 0; i < h; i++) dealDamageToEnemy(v); }
   else if (ef === 'ARMOR_BONUS_DMG') dealDamageToEnemy(state.enemy.armor > 0 ? e : v);
