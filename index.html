@@ -272,7 +272,14 @@ function executeCardEffect(cardObj) {
   else if (ef === 'DMG_DRAW_ARMOR') { dealDamageToEnemy(v); drawCards(1); gainPlayerArmor(e); }
   else if (ef === 'SHIELD_DMG') dealDamageToEnemy(state.player.shield + v);
   else if (ef === 'CARRIER') { const hits = state.player.shield > 15 ? 6 : 4; for (let i = 0; i < hits; i++) dealDamageToEnemy(v); }
-  else if (ef === 'WARP_DRAW') { drawCards(v); let m = null; state.hand.forEach(c => { if (!m || c.tempCost > m.tempCost) m = c; }); if (m && m.tempCost > 0) m.tempCost = Math.max(0, m.tempCost - 2); }
+    else if (ef === 'WARP_DRAW') {
+    drawCards(v);
+    const targets = [...state.hand]
+      .filter(c => c.tempCost > 0)
+      .sort((a, b) => b.tempCost - a.tempCost)
+      .slice(0, b.extra + lv);
+    targets.forEach(c => { c.tempCost = Math.max(0, c.tempCost - 2); });
+  }
   else if (ef === 'CONSUME_ARMOR' || ef === 'CONSUME_HEAL') {
     let cnt = 0;
     state.hand = state.hand.filter(c => { if (c.id === 'zerg_token') { cnt++; state.exhaustPile.push(c); return false; } return true; });
