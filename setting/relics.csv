@@ -1,0 +1,81 @@
+ID,NAME,KEY,VAL1,VAL2,DESC
+relic_1,生化再生模組 MK-1,endTurnHeal,2,0,回合結束時，自動回復 2 點生命。
+relic_2,自動化防禦矩陣 MK-1,autoTurretDmg,4,0,回合結束時，自動對敵方造成 4 點傷害。
+relic_3,奈米維修機器人 MK-1,endTurnArmor,4,0,回合開始時，自動獲得 4 點裝甲。
+relic_4,薩爾納加超載核心 MK-1,overcharge,15,0,最大生命值 +15，並立即恢復 15 生命。
+relic_5,幽能增幅水晶 MK-1,startShieldBonus,10,0,戰鬥開始時，獲得 10 點跨回合護盾。
+relic_6,廢料回收護盾器 MK-1,manualDiscardArmor,3,0,每次手動棄掉一張牌，獲得 3 點裝甲。
+relic_7,星際賞金協議 MK-1,bonusGold,20,0,戰鬥勝利後，額外獲得 20 枚星幣。
+relic_8,反物質尖刺裝甲 MK-1,thornsDmg,4,0,受到攻擊時，反彈 4 點傷害給敵人。
+relic_9,折躍稜鏡信標 MK-1,firstTurnEnergy,1,0,戰鬥第一回合，額外獲得 1 點晶礦。
+relic_10,異蟲吸血腺體 MK-1,winHeal,5,0,戰鬥勝利時，額外回復 5 點生命。
+relic_11,戰術指揮目鏡 MK-1,firstTurnDraw,1,0,戰鬥開始時，額外多抽 1 張牌。
+relic_12,緊急力場發生器 MK-1,emptyArmorBonus,6,0,回合結束若無裝甲，自動獲得 6 點裝甲。
+relic_13,腎上腺素激發器 MK-1,zeroCostDmg,2,0,打出 0 費卡牌時，對敵人造成 2 點傷害。
+relic_14,高能瓦斯精煉廠 MK-1,maxEnergy,1,0,每回合晶礦上限 +1。
+relic_15,超載棄牌矩陣 MK-1,overload,2,3,每回合多抽2牌，回合結束棄手牌每張造成3傷！
+relic_16,神經突觸電容 MK-1,capacitor,2,1,手牌上限 +2，每回合多抽 1 牌。
+relic_17,生化再生模組 MK-2,endTurnHeal,4,0,回合結束時，自動回復 4 點生命。
+relic_18,自動化防禦矩陣 MK-2,autoTurretDmg,7,0,回合結束時，自動對敵方造成 7 點傷害。
+relic_19,奈米維修機器人 MK-2,endTurnArmor,7,0,回合開始時，自動獲得 7 點裝甲。
+relic_20,薩爾納加超載核心 MK-2,overcharge,25,0,最大生命值 +25，並立即恢復 25 生命。
+relic_21,幽能增幅水晶 MK-2,startShieldBonus,18,0,戰鬥開始時，獲得 18 點跨回合護盾。
+relic_22,廢料回收護盾器 MK-2,manualDiscardArmor,5,0,每次手動棄掉一張牌，獲得 5 點裝甲。
+relic_23,星際賞金協議 MK-2,bonusGold,35,0,戰鬥勝利後，額外獲得 35 枚星幣。
+relic_24,反物質尖刺裝甲 MK-2,thornsDmg,7,0,受到攻擊時，反彈 7 點傷害給敵人。
+relic_25,折躍稜鏡信標 MK-2,firstTurnEnergy,2,0,戰鬥第一回合，額外獲得 2 點晶礦。
+relic_26,異蟲吸血腺體 MK-2,winHeal,8,0,戰鬥勝利時，額外回復 8 點生命。
+relic_27,戰術指揮目鏡 MK-2,firstTurnDraw,2,0,戰鬥開始時，額外多抽 2 張牌。
+relic_28,緊急力場發生器 MK-2,emptyArmorBonus,10,0,回合結束若無裝甲，自動獲得 10 點裝甲。
+relic_29,腎上腺素激發器 MK-2,zeroCostDmg,4,0,打出 0 費卡牌時，對敵人造成 4 點傷害。
+relic_30,高能瓦斯精煉廠 MK-2,maxEnergy,1,0,每回合晶礦上限 +1。
+relic_31,超載棄牌矩陣 MK-2,overload,2,4,每回合多抽2牌，回合結束棄手牌每張造成4傷！
+relic_32,神經突觸電容 MK-2,capacitor,2,1,手牌上限 +2，每回合多抽 1 牌。
+relic_33,生化再生模組 MK-3,endTurnHeal,6,0,回合結束時，自動回復 6 點生命。
+relic_34,自動化防禦矩陣 MK-3,autoTurretDmg,10,0,回合結束時，自動對敵方造成 10 點傷害。
+relic_35,奈米維修機器人 MK-3,endTurnArmor,10,0,回合開始時，自動獲得 10 點裝甲。
+relic_36,薩爾納加超載核心 MK-3,overcharge,35,0,最大生命值 +35，並立即恢復 35 生命。
+relic_37,幽能增幅水晶 MK-3,startShieldBonus,26,0,戰鬥開始時，獲得 26 點跨回合護盾。
+relic_38,廢料回收護盾器 MK-3,manualDiscardArmor,7,0,每次手動棄掉一張牌，獲得 7 點裝甲。
+relic_39,星際賞金協議 MK-3,bonusGold,50,0,戰鬥勝利後，額外獲得 50 枚星幣。
+relic_40,反物質尖刺裝甲 MK-3,thornsDmg,10,0,受到攻擊時，反彈 10 點傷害給敵人。
+relic_41,折躍稜鏡信標 MK-3,firstTurnEnergy,3,0,戰鬥第一回合，額外獲得 3 點晶礦。
+relic_42,異蟲吸血腺體 MK-3,winHeal,12,0,戰鬥勝利時，額外回復 12 點生命。
+relic_43,戰術指揮目鏡 MK-3,firstTurnDraw,3,0,戰鬥開始時，額外多抽 3 張牌。
+relic_44,緊急力場發生器 MK-3,emptyArmorBonus,14,0,回合結束若無裝甲，自動獲得 14 點裝甲。
+relic_45,腎上腺素激發器 MK-3,zeroCostDmg,6,0,打出 0 費卡牌時，對敵人造成 6 點傷害。
+relic_46,高能瓦斯精煉廠 MK-3,maxEnergy,1,0,每回合晶礦上限 +1。
+relic_47,超載棄牌矩陣 MK-3,overload,2,5,每回合多抽2牌，回合結束棄手牌每張造成5傷！
+relic_48,神經突觸電容 MK-3,capacitor,2,1,手牌上限 +2，每回合多抽 1 牌。
+relic_49,生化再生模組 MK-4,endTurnHeal,8,0,回合結束時，自動回復 8 點生命。
+relic_50,自動化防禦矩陣 MK-4,autoTurretDmg,14,0,回合結束時，自動對敵方造成 14 點傷害。
+relic_51,奈米維修機器人 MK-4,endTurnArmor,14,0,回合開始時，自動獲得 14 點裝甲。
+relic_52,薩爾納加超載核心 MK-4,overcharge,45,0,最大生命值 +45，並立即恢復 45 生命。
+relic_53,幽能增幅水晶 MK-4,startShieldBonus,34,0,戰鬥開始時，獲得 34 點跨回合護盾。
+relic_54,廢料回收護盾器 MK-4,manualDiscardArmor,9,0,每次手動棄掉一張牌，獲得 9 點裝甲。
+relic_55,星際賞金協議 MK-4,bonusGold,65,0,戰鬥勝利後，額外獲得 65 枚星幣。
+relic_56,反物質尖刺裝甲 MK-4,thornsDmg,13,0,受到攻擊時，反彈 13 點傷害給敵人。
+relic_57,折躍稜鏡信標 MK-4,firstTurnEnergy,3,0,戰鬥第一回合，額外獲得 3 點晶礦。
+relic_58,異蟲吸血腺體 MK-4,winHeal,16,0,戰鬥勝利時，額外回復 16 點生命。
+relic_59,戰術指揮目鏡 MK-4,firstTurnDraw,3,0,戰鬥開始時，額外多抽 3 張牌。
+relic_60,緊急力場發生器 MK-4,emptyArmorBonus,18,0,回合結束若無裝甲，自動獲得 18 點裝甲。
+relic_61,腎上腺素激發器 MK-4,zeroCostDmg,8,0,打出 0 費卡牌時，對敵人造成 8 點傷害。
+relic_62,高能瓦斯精煉廠 MK-4,maxEnergy,1,0,每回合晶礦上限 +1。
+relic_63,超載棄牌矩陣 MK-4,overload,2,6,每回合多抽2牌，回合結束棄手牌每張造成6傷！
+relic_64,神經突觸電容 MK-4,capacitor,2,1,手牌上限 +2，每回合多抽 1 牌。
+relic_65,生化再生模組 MK-5,endTurnHeal,10,0,回合結束時，自動回復 10 點生命。
+relic_66,自動化防禦矩陣 MK-5,autoTurretDmg,18,0,回合結束時，自動對敵方造成 18 點傷害。
+relic_67,奈米維修機器人 MK-5,endTurnArmor,18,0,回合開始時，自動獲得 18 點裝甲。
+relic_68,薩爾納加超載核心 MK-5,overcharge,55,0,最大生命值 +55，並立即恢復 55 生命。
+relic_69,幽能增幅水晶 MK-5,startShieldBonus,42,0,戰鬥開始時，獲得 42 點跨回合護盾。
+relic_70,廢料回收護盾器 MK-5,manualDiscardArmor,11,0,每次手動棄掉一張牌，獲得 11 點裝甲。
+relic_71,星際賞金協議 MK-5,bonusGold,80,0,戰鬥勝利後，額外獲得 80 枚星幣。
+relic_72,反物質尖刺裝甲 MK-5,thornsDmg,16,0,受到攻擊時，反彈 16 點傷害給敵人。
+relic_73,折躍稜鏡信標 MK-5,firstTurnEnergy,4,0,戰鬥第一回合，額外獲得 4 點晶礦。
+relic_74,異蟲吸血腺體 MK-5,winHeal,20,0,戰鬥勝利時，額外回復 20 點生命。
+relic_75,戰術指揮目鏡 MK-5,firstTurnDraw,4,0,戰鬥開始時，額外多抽 4 張牌。
+relic_76,緊急力場發生器 MK-5,emptyArmorBonus,22,0,回合結束若無裝甲，自動獲得 22 點裝甲。
+relic_77,腎上腺素激發器 MK-5,zeroCostDmg,10,0,打出 0 費卡牌時，對敵人造成 10 點傷害。
+relic_78,高能瓦斯精煉廠 MK-5,maxEnergy,1,0,每回合晶礦上限 +1。
+relic_79,超載棄牌矩陣 MK-5,overload,2,7,每回合多抽2牌，回合結束棄手牌每張造成7傷！
+relic_80,神經突觸電容 MK-5,capacitor,2,1,手牌上限 +2，每回合多抽 1 牌。

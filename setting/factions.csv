@@ -1,0 +1,4 @@
+ID,NAME,HP,SHIELD,ENERGY,GOLD,RELIC,PASSIVE_VAL,STARTER_DECK,DESC
+TERRAN,人族聯邦,75,0,3,100,醫療艇支援,6,terran_1:5|terran_2:4|terran_3:2|terran_4:3|terran_5:1,醫療艇(戰後回6血) | 陸戰隊、碉堡、醫療兵、興奮劑與攻城坦克
+ZERG,異蟲蟲群,85,0,3,100,孵化池基因,2,zerg_1:6|zerg_2:5|zerg_3:4,孵化池(開局+2異化蟲) | 蟲群突襲、幾丁質甲殼與菌毯吞噬
+PROTOSS,星靈議會,50,25,3,100,凱達林水晶,10,protoss_1:6|protoss_2:5|protoss_3:3|protoss_4:1,凱達林水晶(+10護盾) | 幽能光刃、護盾充能、折躍門與航空母艦

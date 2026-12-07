@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>星際牌組構築 v20.0 (3大層30關＋120卡80遺物終極版)</title>
+<style>
+  * { box-sizing: border-box; user-select: none; }
+  body { font-family: 'Microsoft JhengHei', monospace; background: #090d16; color: #c9d1d9; margin: 0 auto; padding: 14px 14px 85px 14px; max-width: 960px; font-size: 14px; }
+  h1 { font-size: 1.3em; color: #58a6ff; margin: 4px 0 10px 0; text-align: center; }
+  h2 { font-size: 1.08em; color: #f2cc60; margin: 0 0 8px 0; }
+  .box { border: 1px solid #30363d; background: #161b22; padding: 12px; margin-bottom: 10px; border-radius: 10px; }
+  .btn-main { background: #21262d; color: #c9d1d9; border: 1px solid #8b949e; padding: 11px; cursor: pointer; font-size: 0.92em; border-radius: 8px; width: 100%; margin-bottom: 8px; text-align: left; }
+  .btn-main:hover:not(:disabled) { background: #30363d; border-color: #58a6ff; }
+  .btn-main:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-pile { background: #21262d; color: #79c0ff; border: 1px solid #388bfd; padding: 5px 10px; border-radius: 6px; cursor: pointer; font-size: 0.84em; display: inline-block; }
+  .buff-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .buff-tag { background: rgba(46, 160, 67, 0.2); border: 1px solid #3fb950; color: #7ee787; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold; }
+  .debuff-tag { background: rgba(248, 81, 73, 0.2); border: 1px solid #f85149; color: #ff7b72; padding: 2px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold; }
+  .enemy-trait { font-size: 0.82em; color: #d2a8ff; background: rgba(188, 140, 255, 0.12); border: 1px solid #8957e5; padding: 3px 8px; border-radius: 6px; margin-top: 4px; display: inline-block; }
+  #deck-modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(1, 4, 9, 0.88); z-index: 1000; padding: 16px; overflow-y: auto; }
+  .modal-content { max-width: 840px; margin: 15px auto; background: #161b22; border: 2px solid #58a6ff; border-radius: 12px; padding: 16px; }
+  .modal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; margin-top: 10px; max-height: 62vh; overflow-y: auto; padding: 4px; }
+  .modal-card { border: 1px solid #30363d; background: #0d1117; padding: 10px; border-radius: 8px; }
+  .map-layer { display: flex; align-items: center; gap: 10px; padding: 8px; border-bottom: 1px dashed #21262d; }
+  .map-layer.current-layer { background: rgba(56, 139, 253, 0.12); border-radius: 8px; border: 1px solid #388bfd; }
+  .map-floor { width: 68px; font-weight: bold; color: #8b949e; font-size: 0.85em; }
+  .map-nodes { display: flex; flex: 1; gap: 8px; justify-content: space-around; }
+  .node-btn { flex: 1; padding: 10px 6px; border-radius: 8px; border: 1px solid #30363d; background: #0d1117; color: #8b949e; text-align: center; font-size: 0.88em; cursor: not-allowed; }
+  .node-btn.available { border-color: #3fb950; color: #fff; background: #132a1c; cursor: pointer; font-weight: bold; }
+  .node-btn.visited { border-color: #484f58; background: #161b22; color: #58a6ff; opacity: 0.7; }
+  #hand-area { display: flex; flex-direction: column; gap: 8px; padding: 4px 0; }
+  .card-row { display: flex; align-items: stretch; gap: 8px; }
+  .card-btn { flex: 1; background: linear-gradient(90deg, #161b22 0%, #0d1117 100%); border: 2px solid #58a6ff; border-radius: 8px; padding: 10px 12px; color: #c9d1d9; text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
+  .card-btn:hover:not(:disabled) { background: #1c2432; border-color: #79c0ff; transform: translateX(3px); }
+  .card-btn.upgraded { border-color: #3fb950; }
+  .card-btn.curse { border-color: #f85149; background: #1c1012; }
+  .card-btn:disabled { opacity: 0.48; border-color: #484f58; cursor: not-allowed; }
+  .btn-discard { width: 58px; background: #21262d; border: 1px solid #f85149; color: #ff7b72; border-radius: 8px; cursor: pointer; font-size: 0.82em; font-weight: bold; }
+  .btn-discard:hover { background: rgba(248, 81, 73, 0.25); }
+  .card-title { font-weight: bold; color: #79c0ff; font-size: 0.96em; margin-bottom: 4px; }
+  .card-btn.upgraded .card-title { color: #56d364; }
+  .card-btn.curse .card-title { color: #ff7b72; }
+  .card-cost { color: #f2cc60; font-weight: bold; float: right; background: #21262d; padding: 1px 6px; border-radius: 4px; }
+  .card-desc { font-size: 0.85em; color: #b1bac4; line-height: 1.35; }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0; flex-wrap: wrap; gap: 6px; }
+  .stat-hp { color: #ff7b72; font-weight: bold; }
+  .stat-shield { color: #79c0ff; font-weight: bold; }
+  .stat-armor { color: #d2a8ff; font-weight: bold; }
+  .stat-energy { color: #f2cc60; font-weight: bold; font-size: 1.1em; }
+  .stat-gold { color: #e3b341; font-weight: bold; }
+  .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #010409; border-top: 1px solid #30363d; padding: 9px; display: flex; justify-content: center; z-index: 90; }
+  .bottom-bar button { padding: 11px 18px; border-radius: 8px; border: 1px solid #8b949e; background: #21262d; color: #fff; font-weight: bold; font-size: 0.95em; cursor: pointer; width: 100%; max-width: 520px; }
+  #log { height: 95px; overflow-y: auto; background: #010409; padding: 8px; border: 1px solid #30363d; font-size: 0.83em; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>🚀 星際牌組構築 v20.0 (3大層30關＋120卡80遺物終極版)</h1>
+
+<div id="deck-modal" onclick="if(event.target===this) closeDeckModal()">
+  <div class="modal-content">
+    <div class="stat-row"><h2 id="modal-title" style="margin:0; color:#79c0ff;">牌庫檢視</h2><button onclick="closeDeckModal()" style="background:#da3633; color:#fff; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:bold;">✕ 關閉</button></div>
+    <p id="modal-subtitle" style="font-size:0.85em; color:#8b949e; margin:6px 0;"></p>
+    <div id="modal-card-list" class="modal-grid"></div>
+  </div>
+</div>
+
+<div id="top-hud" class="box" style="display:none; padding:9px 12px; border-color:#388bfd;">
+  <div class="stat-row">
+    <span><strong id="hud-faction" style="color:#58a6ff;">指揮官</strong> <span style="color:#7ee787; font-weight:bold; margin-left:6px;">⭐ Lv.<span id="hud-lv">1</span> (EXP: <span id="hud-exp">0</span>/<span id="hud-max-exp">100</span>)</span></span>
+    <span><span class="stat-hp">❤️ <span id="hud-hp">0</span>/<span id="hud-max-hp">0</span></span> | <span class="stat-shield">💠 <span id="hud-shield">0</span></span> | <span class="stat-gold">🪙 星幣: <span id="hud-gold">100</span></span></span>
+  </div>
+  <div style="font-size:0.8em; color:#a5d6ff; margin-top:4px;">遺物：<span id="hud-relics"></span></div>
+  <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:6px;">
+    <button class="btn-pile" onclick="openDeckModal('MASTER')">📚 完整牌組 (<span id="hud-deck-count">0</span>)</button>
+    <button class="btn-pile" onclick="openDeckModal('DRAW')">🎴 抽牌堆 (<span id="hud-draw-count">0</span>)</button>
+    <button class="btn-pile" onclick="openDeckModal('DISCARD')">🗑️ 棄牌堆 (<span id="hud-discard-count">0</span>)</button>
+    <button class="btn-pile" style="border-color:#8b949e; color:#8b949e;" onclick="returnToTitle()">🏠 返回主頁</button>
+  </div>
+</div>
+
+<div id="faction-select" class="box">
+  <div style="background:#0d1117; border:1px solid #388bfd; padding:10px; border-radius:8px; margin-bottom:12px;">
+    <strong style="color:#79c0ff;">📂 外部設定檔載入狀態（目標資料夾：<code>setting/</code>）</strong>
+    <p id="load-status" style="font-size:0.84em; color:#f2cc60; margin:6px 0;">正在嘗試自動讀取 setting/ 資料夾內的 6 份 CSV...</p>
+    <label class="btn-pile" style="background:#238636; border-color:#2ea043; color:#fff; cursor:pointer;">📁 手動全選匯入 setting/ 資料夾內的 CSV 檔 (Ctrl+A 全選 6 份)<input type="file" accept=".csv" multiple style="display:none;" onchange="handleManualFiles(event)"></label>
+  </div>
+  <h2>選擇指揮官陣營</h2>
+  <div id="faction-buttons"></div>
+</div>
+
+<div id="map-screen" class="box" style="display:none;">
+  <h2 id="map-title" style="color:#58a6ff;">🌌 第 1 / 3 層星系遠征路線圖 (共 10 關)</h2>
+  <div id="map-container"></div>
+</div>
+<div id="event-screen" class="box" style="display:none; border-color:#a371f7;">
+  <h2 id="event-title" style="color:#d2a8ff;">❓ 未知星際異常</h2>
+  <p id="event-desc" style="color:#c9d1d9; line-height:1.5; background:#0d1117; padding:10px; border-radius:8px; border:1px solid #30363d;"></p>
+  <div id="event-options"></div>
+</div>
+
+<div id="rest-screen" class="box" style="display:none; border-color:#3fb950;">
+  <h2 style="color:#3fb950;">🏕️ 軌道維修站</h2>
+  <button class="btn-main" onclick="doRestHeal()"><strong style="color:#ff7b72;">❤️ 緊急醫療修復</strong><br><span style="font-size:0.85em; color:#8b949e;">恢復 <span id="rest-heal-pct">25</span>% 最大生命值 (<span id="rest-heal-amt">0</span> 點 HP)</span></button>
+  <button class="btn-main" onclick="openUpgradeModal('REST')"><strong style="color:#56d364;">⚒️ 武器庫卡牌強化</strong><br><span style="font-size:0.85em; color:#8b949e;">免費選擇牌組中一張未滿級卡牌進行強化</span></button>
+</div>
+
+<div id="shop-screen" class="box" style="display:none; border-color:#e3b341;">
+  <h2 style="color:#e3b341;">🛒 星際黑市商店 (持有星幣：<span id="shop-gold">0</span> 🪙)</h2>
+  <div id="shop-cards" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom:12px;"></div>
+  <button id="shop-refresh-btn" class="btn-main" onclick="refreshShopCards()" style="border-color:#58a6ff;"><strong style="color:#79c0ff;">🔄 刷新黑市商品 (花費 <span id="shop-refresh-cost">20</span> 星幣)</strong></button>
+  <button id="shop-upgrade-btn" class="btn-main" onclick="openUpgradeModal('SHOP')" style="border-color:#3fb950;"><strong style="color:#56d364;">⚒️ 黑市精密強化 (花費 <span id="shop-upgrade-cost">45</span> 星幣)</strong></button>
+  <button id="shop-remove-btn" class="btn-main" onclick="openDeckModal('REMOVE')" style="border-color:#f85149;"><strong style="color:#ff7b72;">🗑️ 銷毀冗餘卡牌 (花費 <span id="remove-cost">40</span> 星幣)</strong></button>
+  <button class="btn-main" onclick="returnToMap()" style="text-align:center; background:#238636; border-color:#2ea043; color:#fff;">離開商店，返回地圖 ➔</button>
+</div>
+
+<div id="levelup-screen" class="box" style="display:none; border-color:#56d364;">
+  <h2 style="color:#56d364;">⭐ 指揮官晉升至 Lv.<span id="lvlup-num">2</span>！（請從以下 3 項獎勵中任選 2 項）</h2>
+  <p id="lvlup-msg" style="color:#7ee787; font-size:0.92em; margin-bottom:10px;"></p>
+  <div id="lvlup-choices" style="margin-bottom:10px;">
+    <button id="lvlup-opt-hp" class="btn-main" onclick="chooseLevelUpOption('HP')" style="border-color:#ff7b72;"><strong style="color:#ff7b72;">❤️ 最大生命值 +8</strong><br><span style="font-size:0.85em; color:#8b949e;">永久提升 8 點最大生命值，並立即回復 8 點生命</span></button>
+    <button id="lvlup-opt-upg" class="btn-main" onclick="chooseLevelUpOption('UPG')" style="border-color:#56d364;"><strong style="color:#56d364;">⚒️ 免費強化 2 張卡牌</strong><br><span style="font-size:0.85em; color:#8b949e;">從牌組中自選最多 2 張未滿級卡牌各提升 1 個等級</span></button>
+    <button id="lvlup-opt-gold" class="btn-main" onclick="chooseLevelUpOption('GOLD')" style="border-color:#e3b341;"><strong style="color:#e3b341;">🪙 獲得 50 枚星幣</strong><br><span style="font-size:0.85em; color:#8b949e;">立即獲得 50 星幣軍費補給</span></button>
+  </div>
+  <div id="lvlup-upg-panel" style="display:none; border-top:1px dashed #30363d; padding-top:10px;">
+    <p style="color:#56d364; font-weight:bold; margin:0 0 8px 0;">請點選要強化的卡牌（剩餘可強化次數：<span id="lvlup-upg-rem">2</span> 次）：</p>
+    <div id="lvlup-cards" class="modal-grid" style="max-height:48vh;"></div>
+  </div>
+</div>
+
+<div id="relic-reward-screen" class="box" style="display:none; border-color:#bc8cff;"><h2 id="relic-screen-title" style="color:#d2a8ff;">🎁 選擇一項戰略遺物</h2><div id="relic-choices"></div></div>
+<div id="reward-screen" class="box" style="display:none; border-color:#f2cc60;"><h2 style="color:#f2cc60;">🏆 戰鬥勝利！選擇一張新卡牌</h2><p id="reward-relic-msg" style="color:#7ee787; font-size:0.9em;"></p><div id="reward-cards"></div><button class="btn-main" onclick="returnToMap()" style="text-align:center;">跳過選牌，返回地圖 ➔</button></div>
+
+<div id="battle-screen" style="display:none;">
+  <div class="box" style="border-color:#f85149;">
+    <div style="font-size:0.85em; color:#f2cc60; margin-bottom:4px;" id="stage-title">戰鬥</div>
+    <div class="stat-row"><strong id="enemy-name" style="color:#ffa657; font-size:1.12em;">敵方單位</strong><span><span class="stat-hp">❤️ <span id="enemy-hp">0</span>/<span id="enemy-max-hp">0</span></span> | <span class="stat-shield">💠 <span id="enemy-shield">0</span></span> | <span class="stat-armor">🛡️ <span id="enemy-armor">0</span></span></span></div>
+    <div id="enemy-trait-box" class="enemy-trait">敵方特性：無</div>
+    <div style="font-size:0.92em; margin-top:6px;">⚠️ 下回合意圖：<strong id="enemy-intent" style="color:#ffa657;"></strong></div>
+  </div>
+  <div class="box" style="padding:9px 12px;"><div class="stat-row"><span class="stat-energy">💎 晶礦: <span id="player-energy">0</span>/<span id="player-max-energy">3</span></span><span class="stat-armor">🛡️ 本回合裝甲: <span id="player-armor">0</span></span><span style="font-size:0.84em; color:#8b949e;">手牌: <span id="hand-count">0</span>/<span id="max-hand">10</span></span></div><div id="player-buff-bar" class="buff-bar"></div></div>
+  <div class="box" style="padding:10px;"><div style="font-size:0.82em; color:#8b949e; margin-bottom:6px;">點擊卡牌立即出牌，或點擊右側「🗑️ 棄牌」手動棄掉</div><div id="hand-area"></div></div>
+  <div class="box" style="padding:8px;"><div id="log"></div></div>
+  <div class="bottom-bar"><button id="end-turn-btn" onclick="endTurn()" style="background:#238636; border-color:#2ea043;">結束回合 (保留手牌)</button></div>
+</div>
+<script>
+let DB = { factions: [], cards: {}, relics: {}, enemies: { 1: { BATTLE: [], ELITE: [], BOSS: [] }, 2: { BATTLE: [], ELITE: [], BOSS: [] }, 3: { BATTLE: [], ELITE: [], BOSS: [] } }, events: [], config: {} };
+let loadedFiles = {};
+
+function splitCSVRows(text) {
+  return text.replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(l => l && !l.startsWith('ID,') && !l.startsWith('KEY,')).map(l => l.split(','));
+}
+
+function applyAllCSVData() {
+  if (loadedFiles['config.csv']) {
+    DB.config = {};
+    splitCSVRows(loadedFiles['config.csv']).forEach(([k, v]) => { DB.config[k] = parseFloat(v); });
+  }
+  if (loadedFiles['factions.csv']) {
+    DB.factions = splitCSVRows(loadedFiles['factions.csv']).map(([id, name, hp, shield, energy, gold, relic, pval, deck, desc]) => ({ id, name, hp: +hp, shield: +shield, energy: +energy, gold: +gold, relic, pval: +pval, deck, desc }));
+  }
+  if (loadedFiles['cards.csv']) {
+    DB.cards = {};
+    splitCSVRows(loadedFiles['cards.csv']).forEach(([id, faction, st, rar, mlv, name, cost, exh, eff, base, step, ext, desc]) => {
+      DB.cards[id] = { id, faction, isStarter: st === '1', rarity: rar || 'COMMON', maxLv: +mlv, name, cost: +cost, exhaust: exh === '1', effect: eff, base: +base, step: +step, extra: +ext, desc };
+    });
+  }
+  if (loadedFiles['relics.csv']) {
+    DB.relics = {};
+    splitCSVRows(loadedFiles['relics.csv']).forEach(([id, name, key, v1, v2, desc]) => { DB.relics[id] = { id, name, key, val: +v1, val2: +v2, desc }; });
+  }
+  if (loadedFiles['enemies.csv']) {
+    DB.enemies = { 1: { BATTLE: [], ELITE: [], BOSS: [] }, 2: { BATTLE: [], ELITE: [], BOSS: [] }, 3: { BATTLE: [], ELITE: [], BOSS: [] } };
+    splitCSVRows(loadedFiles['enemies.csv']).forEach(([id, act, type, name, hp, shd, ai, v1, v2, v3, trait]) => {
+      if (DB.enemies[+act] && DB.enemies[+act][type]) DB.enemies[+act][type].push({ id, name, baseHp: +hp, startShield: +shd, ai, v1: +v1, v2: +v2, v3: +v3, trait });
+    });
+  }
+  if (loadedFiles['events.csv']) {
+    DB.events = splitCSVRows(loadedFiles['events.csv']).map(([id, title, opts, desc]) => ({ id, title, opts, desc }));
+  }
+  const req = ['factions.csv','cards.csv','relics.csv','enemies.csv','config.csv','events.csv'];
+  const missing = req.filter(f => !loadedFiles[f]);
+  const stEl = document.getElementById('load-status');
+  if (missing.length === 0) {
+    stEl.style.color = '#3fb950'; stEl.innerText = '✅ 已成功載入 setting/ 全部 6 份 CSV 設定檔！請選擇陣營開始遊戲。';
+    renderFactionButtons();
+  } else {
+    stEl.style.color = '#ffa657'; stEl.innerText = `⚠️ 尚缺設定檔：${missing.join('、')}（請點擊下方按鈕全選 setting/ 內的 6 個 CSV 匯入）`;
+  }
+}
+async function autoLoadSettingFolder() {
+  const files = ['factions.csv','cards.csv','relics.csv','enemies.csv','config.csv','events.csv'];
+  for (const f of files) {
+    try {
+      const res = await fetch(`setting/${f}`);
+      if (res.ok) loadedFiles[f] = await res.text();
+    } catch (e) {}
+  }
+  applyAllCSVData();
+}
+
+function handleManualFiles(e) {
+  const files = Array.from(e.target.files);
+  if (!files.length) return;
+  let done = 0;
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      loadedFiles[file.name] = ev.target.result;
+      done++;
+      if (done === files.length) applyAllCSVData();
+    };
+    reader.readAsText(file, 'UTF-8');
+  });
+}
+
+function renderFactionButtons() {
+  const el = document.getElementById('faction-buttons');
+  el.innerHTML = '';
+  DB.factions.forEach(f => {
+    el.innerHTML += `<button class="btn-main" onclick="startGame('${f.id}')"><strong style="color:#79c0ff;">【${f.name}】HP: ${f.hp}${f.shield>0?' / 護盾:'+f.shield:''} | 星幣: ${f.gold}</strong><br><span style="font-size:0.85em; color:#8b949e;">${f.desc}</span></button>`;
+  });
+}
+function getCardDesc(cObj) {
+  const b = DB.cards[cObj.id];
+  const v = b.base + cObj.lv * b.step;
+  const e = (b.effect === 'ENERGY_SELFHP' || b.effect === 'STIM') ? Math.max(0, b.extra - cObj.lv) : (b.extra + cObj.lv * Math.max(1, Math.floor(b.step / 2)));
+  return b.desc.replace('{V}', v).replace('{E}', e);
+}
+
+function executeCardEffect(cardObj) {
+  const b = DB.cards[cardObj.id], lv = cardObj.lv;
+  const v = b.base + lv * b.step;
+  const e = b.extra + lv * Math.max(1, Math.floor(b.step / 2));
+  const ef = b.effect;
+  if (ef === 'DMG') dealDamageToEnemy(v);
+  else if (ef === 'ARMOR') gainPlayerArmor(v);
+  else if (ef === 'HEAL') healPlayer(v);
+  else if (ef === 'SHIELD') state.player.shield += v;
+  else if (ef === 'SIEGE') state.player.siegeDamage += v;
+  else if (ef === 'PIERCE') { state.enemy.hp = Math.max(0, state.enemy.hp - v); log(`真實傷害 ${v}！`); }
+  else if (ef === 'EMP') { state.enemy.armor = 0; state.enemy.shield = 0; dealDamageToEnemy(v); }
+  else if (ef === 'ARMOR_HEAL') { gainPlayerArmor(v); healPlayer(e); }
+  else if (ef === 'DMG_ARMOR') { dealDamageToEnemy(v); gainPlayerArmor(e); }
+  else if (ef === 'ARMOR_SHIELD') { gainPlayerArmor(v); state.player.shield += e; }
+  else if (ef === 'HEAL_DRAW') { healPlayer(v); drawCards(1); }
+  else if (ef === 'DRAW_ARMOR') { drawCards(2); gainPlayerArmor(v); }
+  else if (ef === 'DRAW_ENERGY') { drawCards(v); state.player.energy += 1; }
+  else if (ef === 'ENERGY_SELFHP') { state.player.energy += v; state.player.hp -= Math.max(1, b.extra - lv); }
+  else if (ef === 'STIM') { state.player.hp -= Math.max(0, b.extra - lv); state.player.energy += 1; drawCards(1); }
+  else if (ef === 'ARMOR_NEXTDRAW') { gainPlayerArmor(v); state.player.nextTurnDraw += 1; }
+  else if (ef === 'MULTI_ARMOR') { dealDamageToEnemy(v); dealDamageToEnemy(v); gainPlayerArmor(e); }
+  else if (ef === 'MULTI_DRAW') { dealDamageToEnemy(v); dealDamageToEnemy(v); drawCards(1); }
+  else if (ef === 'MULTI_SHIELD') { dealDamageToEnemy(v); dealDamageToEnemy(v); state.player.shield += e; }
+  else if (ef === 'DMG_TOKEN') { dealDamageToEnemy(v); for (let i = 0; i < b.extra; i++) addCardToHand('zerg_token'); }
+  else if (ef === 'SPAWN') { for (let i = 0; i < v; i++) addCardToHand('zerg_token'); }
+  else if (ef === 'HAND_DMG') { const h = state.hand.length; for (let i = 0; i < h; i++) dealDamageToEnemy(v); }
+  else if (ef === 'ARMOR_BONUS_DMG') dealDamageToEnemy(state.enemy.armor > 0 ? e : v);
+  else if (ef === 'DMG_DRAW') { dealDamageToEnemy(v); drawCards(2); }
+  else if (ef === 'DMG_DRAW_ARMOR') { dealDamageToEnemy(v); drawCards(1); gainPlayerArmor(e); }
+  else if (ef === 'SHIELD_DMG') dealDamageToEnemy(state.player.shield + v);
+  else if (ef === 'CARRIER') { const hits = state.player.shield > 15 ? 6 : 4; for (let i = 0; i < hits; i++) dealDamageToEnemy(v); }
+  else if (ef === 'WARP_DRAW') { drawCards(v); let m = null; state.hand.forEach(c => { if (!m || c.tempCost > m.tempCost) m = c; }); if (m && m.tempCost > 0) m.tempCost = Math.max(0, m.tempCost - 2); }
+  else if (ef === 'CONSUME_ARMOR' || ef === 'CONSUME_HEAL') {
+    let cnt = 0;
+    state.hand = state.hand.filter(c => { if (c.id === 'zerg_token') { cnt++; state.exhaustPile.push(c); return false; } return true; });
+    if (ef === 'CONSUME_ARMOR') { state.player.energy += cnt * 2; gainPlayerArmor(cnt * v); } else healPlayer(cnt * v);
+  }
+}
+let state = {};
+function createCardObj(id, lv = 0) { const b = DB.cards[id]; return { id: b.id, uid: Math.random(), lv, maxLv: b.maxLv, cost: b.cost, tempCost: b.cost, exhaust: b.exhaust }; }
+function getCardDisplayName(c) {
+  const b = DB.cards[c.id];
+  const rTag = b.rarity === 'EPIC' ? '🟪[史詩] ' : (b.rarity === 'RARE' ? '🟦[稀有] ' : '');
+  const lvTag = b.maxLv === 1 ? '' : (c.lv > 0 ? ` +${c.lv} (Lv.${c.lv+1}/${b.maxLv})` : ` (Lv.1/${b.maxLv})`);
+  return `${rTag}${b.name}${lvTag}`;
+}
+function log(msg) { const el = document.getElementById('log'); if (el) el.innerHTML = `<div>> ${msg}</div>` + el.innerHTML; }
+function healPlayer(amt) { const h = Math.min(state.player.maxHp - state.player.hp, amt); state.player.hp += h; if (h > 0) log(`回復 ${h} 點生命！`); updateHUD(); }
+function gainPlayerArmor(amt) { let f = state.player.corrodeTurns > 0 ? Math.floor(amt * 0.5) : amt; state.player.armor += f; log(`獲得 ${f} 點裝甲`); }
+
+function generateMap(act) {
+  const map = [];
+  for (let stage = 1; stage <= 10; stage++) {
+    let nodes = [];
+    if (stage === 10) {
+      nodes = [{ type: 'BOSS', label: `👑 第 ${act} 層第 10 關：區域霸主決戰`, visited: false }];
+    } else if (stage % 2 === 1) {
+      nodes = (act === 1 && stage === 1)
+        ? [{ type: 'BATTLE', label: '⚔️ 一般戰鬥 (前哨)', visited: false }, { type: 'BATTLE', label: '⚔️ 一般戰鬥 (側翼)', visited: false }]
+        : [{ type: 'BATTLE', label: '⚔️ 一般戰鬥', visited: false }, { type: 'ELITE', label: '💀 菁英首領', visited: false }];
+    } else {
+      const nonCombat = [{ type: 'REST', label: '🏕️ 軌道休息站' }, { type: 'SHOP', label: '🛒 黑市商店' }, { type: 'EVENT', label: '❓ 未知事件' }, { type: 'TREASURE', label: '🎁 星際寶箱' }];
+      nodes = [...nonCombat].sort(() => Math.random() - 0.5).slice(0, 3).map(t => ({ ...t, visited: false }));
+    }
+    map.push({ floor: stage, nodes });
+  }
+  return map;
+}
+
+function returnToTitle() { hideAllScreens(); document.getElementById('top-hud').style.display = 'none'; document.getElementById('faction-select').style.display = 'block'; }
+
+function startGame(factionId) {
+  const f = DB.factions.find(x => x.id === factionId);
+  document.getElementById('faction-select').style.display = 'none'; document.getElementById('top-hud').style.display = 'block';
+  state.factionCode = f.id; state.factionPassive = f.pval; state.currentAct = 1; state.currentStage = 1; state.map = generateMap(1);
+  state.removeCost = DB.config.SHOP_DEL_COST || 40; state.shopUpgradeCost = DB.config.SHOP_UPG_COST || 45;
+  state.player = { faction: f.name, lv: 1, exp: 0, maxExp: DB.config.EXP_BASE_REQ || 100, hp: f.hp, maxHp: f.hp, shield: f.shield, armor: 0, energy: f.energy, maxEnergy: f.energy, gold: f.gold, maxHand: 10, extraDraw: 0, nextTurnDraw: 0, autoTurretDmg: 0, endTurnArmor: 0, endTurnHeal: 0, startShieldBonus: 0, discardBlastDmg: 0, siegeDamage: 0, manualDiscardArmor: 0, bonusGold: 0, thornsDmg: 0, firstTurnEnergy: 0, winHeal: 0, firstTurnDraw: 0, emptyArmorBonus: 0, zeroCostDmg: 0, corrodeTurns: 0, relics: [f.relic] };
+  state.masterDeck = [];
+  f.deck.split('|').forEach(pair => { const [cid, cnt] = pair.split(':'); for (let i = 0; i < +cnt; i++) state.masterDeck.push(createCardObj(cid, 0)); });
+  state.drawPile = []; state.discardPile = []; renderMap();
+}
+function hideAllScreens() {
+  const ids = ['map-screen','rest-screen','shop-screen','relic-reward-screen','reward-screen','battle-screen','event-screen','levelup-screen'];
+  ids.forEach(id => { document.getElementById(id).style.display = 'none'; });
+}
+
+function updateHUD() {
+  document.getElementById('hud-faction').innerText = `${state.player.faction} (第 ${state.currentAct}/3 層 - 第 ${state.currentStage}/10 關)`;
+  document.getElementById('hud-lv').innerText = state.player.lv;
+  document.getElementById('hud-exp').innerText = state.player.exp;
+  document.getElementById('hud-max-exp').innerText = state.player.maxExp;
+  document.getElementById('hud-hp').innerText = state.player.hp;
+  document.getElementById('hud-max-hp').innerText = state.player.maxHp;
+  document.getElementById('hud-shield').innerText = state.player.shield;
+  document.getElementById('hud-gold').innerText = state.player.gold;
+  document.getElementById('hud-relics').innerText = state.player.relics.join('、');
+  document.getElementById('hud-deck-count').innerText = state.masterDeck.length;
+  document.getElementById('hud-draw-count').innerText = state.drawPile.length;
+  document.getElementById('hud-discard-count').innerText = state.discardPile.length;
+}
+
+function renderMap() {
+  hideAllScreens(); updateHUD();
+  document.getElementById('map-screen').style.display = 'block';
+  document.getElementById('map-title').innerText = `🌌 第 ${state.currentAct} / 3 層星系遠征路線圖 (共 10 關)`;
+  const container = document.getElementById('map-container'); container.innerHTML = '';
+
+  [...state.map].reverse().forEach(layer => {
+    const cur = layer.floor === state.currentStage;
+    const row = document.createElement('div'); row.className = `map-layer ${cur ? 'current-layer' : ''}`;
+    let html = '';
+    layer.nodes.forEach((n, idx) => {
+      const cls = cur ? 'available' : (n.visited ? 'visited' : '');
+      const click = cur ? `onclick="enterNode(${layer.floor}, ${idx})"` : '';
+      html += `<div class="node-btn ${cls}" ${click}>${n.label}</div>`;
+    });
+    row.innerHTML = `<div class="map-floor">第 ${layer.floor} 關</div><div class="map-nodes">${html}</div>`;
+    container.appendChild(row);
+  });
+}
+
+function returnToMap() {
+  if (state.currentStage >= 10) {
+    if (state.currentAct < 3) {
+      state.currentAct++; state.currentStage = 1; state.map = generateMap(state.currentAct);
+      alert(`🚀 突破星區防線！進入第 ${state.currentAct} / 3 層星系！`);
+    } else {
+      alert('👑 傳奇誕生！你已征服全部 3 層（共 30 關）星系防線！');
+      returnToTitle(); return;
+    }
+  } else {
+    state.currentStage++;
+  }
+  renderMap();
+}
+function enterNode(stage, idx) {
+  const n = state.map[stage - 1].nodes[idx];
+  n.visited = true; state.currentNodeType = n.type;
+  if (n.type === 'REST') {
+    const pct = DB.config.REST_HEAL_PCT || 25;
+    hideAllScreens(); document.getElementById('rest-screen').style.display = 'block';
+    document.getElementById('rest-heal-pct').innerText = pct;
+    document.getElementById('rest-heal-amt').innerText = Math.floor(state.player.maxHp * (pct / 100));
+  } else if (n.type === 'SHOP') openShop();
+  else if (n.type === 'TREASURE') showRelicRewardScreen('🎁 發現星際寶箱！選擇遺物', false);
+  else if (n.type === 'EVENT') triggerRandomEvent();
+  else startBattle(stage, n.type);
+}
+
+function triggerRandomEvent() {
+  hideAllScreens(); updateHUD(); document.getElementById('event-screen').style.display = 'block';
+  const ev = DB.events[Math.floor(Math.random() * DB.events.length)];
+  document.getElementById('event-title').innerText = ev.title; document.getElementById('event-desc').innerText = ev.desc;
+  const el = document.getElementById('event-options'); el.innerHTML = '';
+  ev.opts.split('|').forEach(o => { const [k, v] = o.split(':'); const btn = document.createElement('button'); btn.className = 'btn-main'; bindEventOption(btn, k, +v); el.appendChild(btn); });
+}
+
+function bindEventOption(btn, k, val) {
+  if (k === 'RELIC_HP') { btn.innerText = `⚡ 強行拆解（獲隨機遺物，受 ${val} 點傷害）`; btn.onclick = () => { state.player.hp = Math.max(1, state.player.hp - val); showRelicRewardScreen('🛸 獲得遺物！', false); }; }
+  else if (k === 'GOLD') { btn.innerText = `🪙 搜刮資源（獲得 ${val} 星幣）`; btn.onclick = () => { state.player.gold += val; returnToMap(); }; }
+  else if (k === 'SHIELD') { btn.innerText = `🛡️ 吸收能量（獲得 ${val} 護盾）`; btn.onclick = () => { state.player.shield += val; returnToMap(); }; }
+  else if (k === 'UPG_HP') {
+    btn.innerText = `⚒️ 獻祭 ${val} 生命，隨機強化 2 張牌`;
+    btn.onclick = () => {
+      state.player.hp = Math.max(1, state.player.hp - val);
+      const t = [...state.masterDeck].filter(c => c.lv + 1 < c.maxLv).sort(() => Math.random() - 0.5).slice(0, 2);
+      if (t.length > 0) { t.forEach(c => c.lv++); alert(`⚒️ 基因重組完成！成功強化了：\n${t.map(c => `【${getCardDisplayName(c)}】`).join('、')}`); }
+      else alert('⚠️ 你的牌組中所有卡牌皆已達最高等級！');
+      returnToMap();
+    };
+  } else if (k === 'HEAL_PCT') { btn.innerText = `❤️ 恢復 ${val}% 最大生命值`; btn.onclick = () => { healPlayer(Math.floor(state.player.maxHp * (val / 100))); returnToMap(); }; }
+  else if (k === 'GAMBLE_RELIC') {
+    btn.innerText = `🎲 花費 ${val} 星幣開盲盒（50% 遺物 / 50% 2張強化卡）`;
+    btn.onclick = () => {
+      if (state.player.gold < val) { alert('星幣不足'); return; } state.player.gold -= val;
+      if (Math.random() < 0.5) showRelicRewardScreen('🎁 盲盒開出遺物！', false);
+      else { const p = Object.values(DB.cards).filter(c => c.faction === state.factionCode && !c.isStarter).sort(() => Math.random() - 0.5).slice(0, 2).map(c => createCardObj(c.id, 1)); p.forEach(o => state.masterDeck.push(o)); alert(`🎁 盲盒開出 2 張強化卡牌：\n${p.map(o => `【${getCardDisplayName(o)}】`).join('、')}`); returnToMap(); }
+    };
+  } else if (k === 'DEL_GOLD') {
+    btn.innerText = `🗑️ 花費 ${val} 星幣隨機銷毀 1 張卡牌`;
+    btn.onclick = () => { if (state.player.gold < val) { alert('星幣不足'); return; } state.player.gold -= val; const rem = state.masterDeck.splice(Math.floor(Math.random() * state.masterDeck.length), 1)[0]; alert(`🗑️ 已永久銷毀：【${getCardDisplayName(rem)}】`); returnToMap(); };
+  } else if (k === 'CARD_CURSE') {
+    btn.innerText = `🦠 拿取 1 張進階強牌，但被塞入 ${val} 張寄生廢牌`;
+    btn.onclick = () => { const c = Object.values(DB.cards).filter(x => x.faction === state.factionCode && !x.isStarter).sort(() => Math.random() - 0.5)[0]; const nc = createCardObj(c.id, 0); state.masterDeck.push(nc); for (let i = 0; i < val; i++) state.masterDeck.push(createCardObj('curse_parasite', 0)); alert(`🦠 獲得進階卡牌【${getCardDisplayName(nc)}】，並被塞入 ${val} 張寄生孢子！`); returnToMap(); };
+  } else if (k === 'MAXHP_GOLD') { btn.innerText = `💉 花費 ${val} 星幣永久提升 15 點最大生命`; btn.onclick = () => { if (state.player.gold < val) { alert('星幣不足'); return; } state.player.gold -= val; state.player.maxHp += 15; healPlayer(15); returnToMap(); }; }
+  else { btn.innerText = `🚀 安全離開`; btn.onclick = () => returnToMap(); }
+}
+function doRestHeal() { healPlayer(Math.floor(state.player.maxHp * ((DB.config.REST_HEAL_PCT || 25) / 100))); returnToMap(); }
+function openUpgradeModal(src) { state.upgradeSource = src; if (src === 'SHOP' && state.player.gold < state.shopUpgradeCost) return; openDeckModal('UPGRADE'); }
+
+function openShop(isRefresh = false) {
+  hideAllScreens(); document.getElementById('shop-screen').style.display = 'block';
+  if (!isRefresh) state.shopRefreshCost = DB.config.SHOP_REFRESH_COST || 20;
+  document.getElementById('shop-gold').innerText = state.player.gold;
+  document.getElementById('shop-refresh-cost').innerText = state.shopRefreshCost;
+  document.getElementById('shop-upgrade-cost').innerText = state.shopUpgradeCost;
+  document.getElementById('remove-cost').innerText = state.removeCost;
+
+  document.getElementById('shop-refresh-btn').disabled = state.player.gold < state.shopRefreshCost;
+  const upgList = state.masterDeck.filter(c => c.lv + 1 < c.maxLv);
+  document.getElementById('shop-upgrade-btn').disabled = state.player.gold < state.shopUpgradeCost || upgList.length === 0;
+  document.getElementById('shop-remove-btn').disabled = state.player.gold < state.removeCost || state.masterDeck.length <= 5;
+
+  const stock = Object.values(DB.cards).filter(c => (c.faction === state.factionCode || c.faction === 'NEUTRAL') && !c.isStarter).sort(() => Math.random() - 0.5).slice(0, 3);
+  const el = document.getElementById('shop-cards'); el.innerHTML = '';
+  const minP = DB.config.SHOP_CARD_MIN || 35, maxP = DB.config.SHOP_CARD_MAX || 55;
+  stock.forEach(c => {
+    const p = minP + Math.floor(Math.random() * (maxP - minP + 1)), o = createCardObj(c.id, 0);
+    el.innerHTML += `<div class="modal-card"><div class="card-title">${getCardDisplayName(o)} <span class="card-cost">${c.cost}💎</span></div><div class="card-desc">${getCardDesc(o)}</div><button class="btn-main" style="text-align:center;margin-bottom:0;" onclick="buyShopCard('${c.id}',${p},this)" ${state.player.gold < p ? 'disabled' : ''}>購買 (${p}🪙)</button></div>`;
+  });
+}
+
+function refreshShopCards() {
+  if (state.player.gold < state.shopRefreshCost) return;
+  state.player.gold -= state.shopRefreshCost;
+  state.shopRefreshCost += (DB.config.SHOP_REFRESH_STEP || 10);
+  updateHUD(); openShop(true);
+}
+
+function buyShopCard(id, p, btn) { if (state.player.gold < p) return; state.player.gold -= p; state.masterDeck.push(createCardObj(id, 0)); btn.disabled = true; btn.innerText = '已售出'; document.getElementById('shop-gold').innerText = state.player.gold; updateHUD(); }
+function openDeckModal(mode) {
+  const m = document.getElementById('deck-modal'), l = document.getElementById('modal-card-list'); l.innerHTML = '';
+  let list = mode === 'MASTER' ? state.masterDeck : (mode === 'DRAW' ? state.drawPile : (mode === 'DISCARD' ? state.discardPile : (mode === 'UPGRADE' ? state.masterDeck.filter(c => c.lv + 1 < c.maxLv) : state.masterDeck)));
+  document.getElementById('modal-title').innerText = `牌庫檢視 (${list.length} 張)`;
+  list.forEach(o => {
+    let b = mode === 'UPGRADE' ? `<button class="btn-main" style="background:#238636;text-align:center;margin-top:6px;" onclick="confirmUpgrade(${o.uid})">強化</button>` : (mode === 'REMOVE' ? `<button class="btn-main" style="background:#da3633;text-align:center;margin-top:6px;" onclick="confirmRemove(${o.uid})">銷毀</button>` : '');
+    l.innerHTML += `<div class="modal-card"><div class="card-title">${getCardDisplayName(o)} <span class="card-cost">${o.cost}💎</span></div><div class="card-desc">${getCardDesc(o)}</div>${b}</div>`;
+  });
+  m.style.display = 'block';
+}
+function closeDeckModal() { document.getElementById('deck-modal').style.display = 'none'; }
+function confirmUpgrade(uid) { const t = state.masterDeck.find(c => c.uid === uid); if (!t) return; t.lv++; closeDeckModal(); if (state.upgradeSource === 'SHOP') { state.player.gold -= state.shopUpgradeCost; state.shopUpgradeCost += (DB.config.SHOP_UPG_STEP || 15); openShop(true); updateHUD(); } else returnToMap(); }
+function confirmRemove(uid) { state.player.gold -= state.removeCost; state.removeCost += (DB.config.SHOP_DEL_STEP || 15); state.masterDeck = state.masterDeck.filter(c => c.uid !== uid); closeDeckModal(); openShop(true); updateHUD(); }
+function setEnemyIntent() {
+  state.enemy.turnCount++;
+  const t = state.enemy.turnCount, f = state.enemy.floor, tpl = state.enemy.tpl;
+  let act = { type: 'ATK', val: tpl.v1 + f, text: `猛攻 (${tpl.v1 + f}傷)` };
+
+  if (tpl.ai === 'SWARM' && t % 2 === 0) {
+    act = { type: 'MULTI_ATK', val: Math.floor(tpl.v2 / 2) + f, hits: 2, text: `連咬 (${Math.floor(tpl.v2 / 2) + f}傷×2)` };
+  } else if (tpl.ai === 'MARINE' && t % 3 === 2) {
+    act = { type: 'BUFF_ATK', val: tpl.v2, text: `興奮劑 (攻擊+${tpl.v2})` };
+  } else if (tpl.ai === 'ZEALOT' && t % 3 === 2) {
+    act = { type: 'SHIELD', val: tpl.v2 + f, text: `護盾充能 (+${tpl.v2 + f}盾)` };
+  } else if (tpl.ai === 'INFESTOR' && t % 2 === 1) {
+    act = { type: 'CURSE', val: tpl.v1 + f, count: 1, text: `寄生噴吐 (${tpl.v1 + f}傷+寄生牌)` };
+  } else if (tpl.ai === 'HELLION') {
+    act = t % 2 === 1 ? { type: 'MULTI_ATK', val: Math.floor(tpl.v1 / 2) + f, hits: 2, text: `烈焰連射 (${Math.floor(tpl.v1 / 2) + f}傷×2)` } : { type: 'BUFF_ATK', val: tpl.v3, text: `燃料增壓 (攻擊+${tpl.v3})` };
+  } else if (tpl.ai === 'STALKER') {
+    act = { type: 'SHIELD_ATK', val: tpl.v1 + f, shd: tpl.v2, text: `閃現突襲 (${tpl.v1 + f}傷+${tpl.v2}盾)` };
+  } else if (tpl.ai === 'ULTRALISK') {
+    act = t % 2 === 1 ? { type: 'ATK_GROW', val: tpl.v1 + f, grow: tpl.v3, text: `巨鎌橫掃 (${tpl.v1 + f}傷+攻永久+${tpl.v3})` } : { type: 'DEF', val: tpl.v2 + f, text: `硬化 (+${tpl.v2 + f}甲)` };
+  } else if (tpl.ai === 'ARCHON') {
+    act = t % 2 === 1 ? { type: 'PIERCE', val: tpl.v1 + f, text: `心靈震爆 (無視護甲 ${tpl.v1 + f} 傷)` } : { type: 'SHIELD_ATK', val: tpl.v3 + f, shd: tpl.v2, text: `虹吸 (${tpl.v3 + f}傷+${tpl.v2}盾)` };
+  } else if (tpl.ai === 'BATTLECRUISER') {
+    act = t % 3 === 0 ? { type: 'ATK', val: tpl.v3 + f, text: `🔥 大和砲 (${tpl.v3 + f}傷)` } : { type: 'DEF', val: tpl.v2 + f, text: `偏導護盾 (+${tpl.v2 + f}甲)` };
+  } else if (tpl.ai === 'BROODLORD') {
+    act = { type: 'CURSE', val: tpl.v1 + f, count: tpl.v3, text: `寄生空襲 (${tpl.v1 + f}傷+塞${tpl.v3}張寄生牌)` };
+  } else if (tpl.ai === 'COLOSSUS') {
+    act = t % 2 === 1 ? { type: 'MULTI_ATK', val: tpl.v1 + f, hits: 2, text: `雙軌熱能射線 (${tpl.v1 + f}傷×2)` } : { type: 'ATK', val: tpl.v3 + f, text: `聚焦掃射 (${tpl.v3 + f}傷)` };
+  } else if (tpl.ai === 'LEVIATHAN') {
+    act = t % 3 === 1 ? { type: 'CORRODE', val: tpl.v1, text: `🧪 酸液腐蝕 (${tpl.v1}傷+2回合獲甲減半)` } : (t % 3 === 2 ? { type: 'CURSE', val: tpl.v2, count: 2, text: `🦠 孵化 (${tpl.v2}傷+2張寄生牌)` } : { type: 'ATK', val: tpl.v3, text: `💀 滅世重擊 (${tpl.v3}傷)` });
+  } else if (tpl.ai === 'MOTHERSHIP') {
+    act = t % 3 === 1 ? { type: 'SHIELD_ATK', val: tpl.v1, shd: tpl.v2, text: `星界庇護 (${tpl.v1}傷+${tpl.v2}盾)` } : (t % 3 === 2 ? { type: 'PIERCE', val: tpl.v3, text: `⚡ 空間折躍震爆 (無視護甲 ${tpl.v3} 傷)` } : { type: 'MULTI_ATK', val: tpl.v1, hits: 2, text: `淨化光束 (${tpl.v1}傷×2)` });
+  } else if (tpl.ai === 'ODIN') {
+    act = t % 3 === 0 ? { type: 'ATK', val: tpl.v2, text: `☢️ 毀滅核彈轟炸 (${tpl.v2}巨額傷！)` } : { type: 'ATK_GROW', val: tpl.v1, grow: tpl.v3, text: `火控超載 (${tpl.v1}傷+攻永久+${tpl.v3})` };
+  }
+
+  if (state.enemy.bonusAtk > 0 && act.val) { act.val += state.enemy.bonusAtk; act.text += `[+${state.enemy.bonusAtk}]`; }
+  state.enemy.nextAction = act;
+}
+function startBattle(stage, type) {
+  hideAllScreens();
+  document.getElementById('battle-screen').style.display = 'block';
+  document.getElementById('log').innerHTML = '';
+
+  const pool = DB.enemies[state.currentAct][type];
+  const tpl = pool[Math.floor(Math.random() * pool.length)];
+  const sc = 1 + (stage - 1) * (DB.config.FLOOR_SCALE || 0.09);
+  document.getElementById('stage-title').innerText = `第 ${state.currentAct} / 3 層 - 第 ${stage} / 10 關 (${type})`;
+  document.getElementById('enemy-trait-box').innerText = `⚠️ ${tpl.trait}`;
+
+  state.enemy = {
+    name: tpl.name, hp: Math.floor(tpl.baseHp * sc), maxHp: Math.floor(tpl.baseHp * sc),
+    shield: Math.floor(tpl.startShield * sc), armor: 0, turnCount: 0, bonusAtk: 0, nextAction: null, tpl, floor: stage
+  };
+  state.player.siegeDamage = 0; state.player.armor = 0; state.player.nextTurnDraw = 0; state.player.corrodeTurns = 0;
+  state.drawPile = state.masterDeck.map(c => ({ ...c, uid: Math.random(), tempCost: c.cost })).sort(() => Math.random() - 0.5);
+  state.hand = []; state.discardPile = []; state.exhaustPile = [];
+
+  if (state.factionCode === 'ZERG') {
+    for (let i = 0; i < state.factionPassive; i++) addCardToHand('zerg_token');
+  } else if (state.factionCode === 'PROTOSS') {
+    state.player.shield += state.factionPassive;
+  }
+  state.player.shield += state.player.startShieldBonus;
+  setEnemyIntent(); startTurn(true);
+}
+
+function addCardToHand(id) { if (DB.cards[id] && state.hand.length < state.player.maxHand) state.hand.push(createCardObj(id, 0)); }
+function drawCards(n) {
+  for (let i = 0; i < n; i++) {
+    if (state.hand.length >= state.player.maxHand) break;
+    if (!state.drawPile.length) { if (!state.discardPile.length) break; state.drawPile = state.discardPile.sort(() => Math.random() - 0.5); state.discardPile = []; }
+    const c = state.drawPile.pop(); c.tempCost = c.cost; state.hand.push(c);
+  }
+}
+function startTurn(f = false) {
+  state.player.armor = 0; state.player.energy = state.player.maxEnergy + (f ? state.player.firstTurnEnergy : 0);
+  const b = state.player.nextTurnDraw + (f ? state.player.firstTurnDraw : 0); state.player.nextTurnDraw = 0;
+  drawCards((f ? 5 : 3) + state.player.extraDraw + b); updateUI();
+}
+function playCard(idx) {
+  const c = state.hand[idx]; if (!c || state.player.energy < c.tempCost) return;
+  const sc = c.tempCost; state.player.energy -= sc; state.hand.splice(idx, 1); log(`打出【${getCardDisplayName(c)}】`);
+  executeCardEffect(c); if (sc === 0 && state.player.zeroCostDmg > 0) dealDamageToEnemy(state.player.zeroCostDmg);
+  if (c.exhaust) state.exhaustPile.push(c); else state.discardPile.push(c);
+  if (!checkBattleEnd()) updateUI();
+}
+function manualDiscardCard(idx) {
+  const c = state.hand[idx]; if (!c) return; state.hand.splice(idx, 1); c.tempCost = c.cost; state.discardPile.push(c);
+  log(`🗑️ 棄掉了【${getCardDisplayName(c)}】`); if (state.player.manualDiscardArmor > 0) gainPlayerArmor(state.player.manualDiscardArmor); updateUI();
+}
+function dealDamageToEnemy(d) {
+  let a = d; if (state.enemy.armor > 0) { const x = Math.min(state.enemy.armor, a); state.enemy.armor -= x; a -= x; }
+  if (a > 0 && state.enemy.shield > 0) { const x = Math.min(state.enemy.shield, a); state.enemy.shield -= x; a -= x; }
+  state.enemy.hp = Math.max(0, state.enemy.hp - a); log(`造成 ${d} 傷！`);
+}
+function dealDamageToPlayer(d, p = false) {
+  let r = d;
+  if (!p) {
+    if (state.player.armor > 0) { const x = Math.min(state.player.armor, r); state.player.armor -= x; r -= x; }
+    if (r > 0 && state.player.shield > 0) { const x = Math.min(state.player.shield, r); state.player.shield -= x; r -= x; }
+  }
+  if (r > 0) state.player.hp = Math.max(0, state.player.hp - r); log(`受到 ${d} 傷！`);
+  if (state.player.thornsDmg > 0 && state.enemy.hp > 0) dealDamageToEnemy(state.player.thornsDmg);
+}
+function endTurn() {
+  if (state.player.siegeDamage > 0) { dealDamageToEnemy(state.player.siegeDamage); if (checkBattleEnd()) return; }
+  if (state.player.autoTurretDmg > 0) { dealDamageToEnemy(state.player.autoTurretDmg); if (checkBattleEnd()) return; }
+  if (state.player.endTurnHeal > 0) healPlayer(state.player.endTurnHeal);
+  if (state.player.emptyArmorBonus > 0 && state.player.armor === 0) gainPlayerArmor(state.player.emptyArmorBonus);
+  if (state.player.discardBlastDmg > 0 && state.hand.length > 0) {
+    const c = state.hand.length;
+    while (state.hand.length > 0) { const x = state.hand.pop(); x.tempCost = x.cost; state.discardPile.push(x); }
+    dealDamageToEnemy(c * state.player.discardBlastDmg); if (checkBattleEnd()) return;
+  }
+
+  state.enemy.armor = 0; const a = state.enemy.nextAction;
+  log(`--- 敵方行動：${a.text} ---`);
+  if (a.type === 'ATK') dealDamageToPlayer(a.val);
+  else if (a.type === 'MULTI_ATK') { for (let i = 0; i < a.hits; i++) dealDamageToPlayer(a.val); }
+  else if (a.type === 'PIERCE') dealDamageToPlayer(a.val, true);
+  else if (a.type === 'DEF') state.enemy.armor += a.val;
+  else if (a.type === 'SHIELD') state.enemy.shield += a.val;
+  else if (a.type === 'SHIELD_ATK') { state.enemy.shield += a.shd; dealDamageToPlayer(a.val); }
+  else if (a.type === 'BUFF_ATK') state.enemy.bonusAtk += a.val;
+  else if (a.type === 'ATK_GROW') { dealDamageToPlayer(a.val); state.enemy.bonusAtk += a.grow; }
+  else if (a.type === 'CURSE') { dealDamageToPlayer(a.val); for (let i = 0; i < (a.count || 1); i++) state.discardPile.push(createCardObj('curse_parasite', 0)); }
+  else if (a.type === 'CORRODE') { dealDamageToPlayer(a.val); state.player.corrodeTurns = 2; }
+
+  if (checkBattleEnd()) return;
+  if (state.player.corrodeTurns > 0) state.player.corrodeTurns--;
+  setEnemyIntent(); startTurn(false);
+  if (state.player.endTurnArmor > 0) { gainPlayerArmor(state.player.endTurnArmor); updateUI(); }
+}
+
+function checkBattleEnd() {
+  if (state.enemy.hp <= 0) {
+    updateUI(); if (state.player.winHeal > 0) healPlayer(state.player.winHeal);
+    const isElite = state.currentNodeType === 'ELITE' || state.currentNodeType === 'BOSS';
+    const globalStep = (state.currentAct - 1) * 10 + state.currentStage;
+    const diffMult = 1 + (globalStep - 1) * (DB.config.FLOOR_SCALE || 0.09);
+    const baseG = isElite ? (DB.config.WIN_GOLD_ELITE || 45) : (DB.config.WIN_GOLD_NORMAL || 25);
+    const g = Math.floor(baseG * diffMult) + state.player.bonusGold;
+    state.player.gold += g;
+
+    const baseExp = isElite ? (DB.config.EXP_ELITE || 85) : (DB.config.EXP_NORMAL || 45);
+    const expGain = Math.floor(baseExp * diffMult);
+    state.player.exp += expGain;
+    let leveledUp = false;
+    while (state.player.exp >= state.player.maxExp) {
+      state.player.exp -= state.player.maxExp; state.player.lv++;
+      state.player.maxExp += (DB.config.EXP_STEP_REQ || 35); leveledUp = true;
+    }
+
+    const nextStep = () => {
+      if (state.currentNodeType === 'BOSS') {
+        if (state.currentAct >= 3) { alert('👑 傳奇誕生！你已征服全部 3 層（共 30 關）星系防線！'); returnToTitle(); }
+        else showRelicRewardScreen(`👑 擊敗第 ${state.currentAct} 層霸主！獲 ${g} 星幣 & ${expGain} EXP`, true);
+      } else if (state.currentNodeType === 'ELITE') {
+        showRelicRewardScreen(`💀 擊敗菁英！獲 ${g} 星幣 & ${expGain} EXP`, true);
+      } else {
+        showRewardScreen(g, expGain);
+      }
+    };
+
+    if (leveledUp) { state.afterLevelUpCallback = nextStep; setTimeout(() => showLevelUpScreen(expGain), 300); }
+    else setTimeout(nextStep, 300);
+    return true;
+  }
+  if (state.player.hp <= 0) {
+    updateUI(); setTimeout(() => { alert('💀 指揮官陣亡！即將返回主頁面重新開始。'); returnToTitle(); }, 150);
+    return true;
+  }
+  return false;
+}
+function showLevelUpScreen(expGain) {
+  hideAllScreens(); updateHUD();
+  document.getElementById('levelup-screen').style.display = 'block';
+  document.getElementById('lvlup-num').innerText = state.player.lv;
+  state.lvlUpPicksLeft = 2;
+  document.getElementById('lvlup-msg').innerText = `✨ 獲得 ${expGain} EXP！請任選 2 項晉升獎勵（剩餘 2 次選擇）：`;
+  document.getElementById('lvlup-choices').style.display = 'block';
+  document.getElementById('lvlup-upg-panel').style.display = 'none';
+  ['HP', 'UPG', 'GOLD'].forEach(k => {
+    const btn = document.getElementById(`lvlup-opt-${k.toLowerCase()}`);
+    btn.disabled = false; btn.style.opacity = '1';
+  });
+}
+
+function chooseLevelUpOption(opt) {
+  const btn = document.getElementById(`lvlup-opt-${opt.toLowerCase()}`);
+  if (btn.disabled) return; btn.disabled = true; btn.style.opacity = '0.45';
+  if (opt === 'HP') { const hpAdd = DB.config.LV_HP_BONUS || 8; state.player.maxHp += hpAdd; healPlayer(hpAdd); advanceLevelUpPick(); }
+  else if (opt === 'GOLD') { state.player.gold += 50; updateHUD(); advanceLevelUpPick(); }
+  else if (opt === 'UPG') {
+    const upgList = state.masterDeck.filter(c => c.lv + 1 < c.maxLv);
+    if (upgList.length === 0) { alert('牌組中所有卡牌皆已達最高等級！已改為自動回復 15 點生命。'); healPlayer(15); advanceLevelUpPick(); return; }
+    state.lvlUpUpgRem = Math.min(2, upgList.length);
+    document.getElementById('lvlup-choices').style.display = 'none';
+    document.getElementById('lvlup-upg-panel').style.display = 'block';
+    renderLevelUpCards();
+  }
+}
+
+function renderLevelUpCards() {
+  document.getElementById('lvlup-upg-rem').innerText = state.lvlUpUpgRem;
+  const upgList = state.masterDeck.filter(c => c.lv + 1 < c.maxLv);
+  const el = document.getElementById('lvlup-cards'); el.innerHTML = '';
+  upgList.forEach(o => {
+    el.innerHTML += `<div class="modal-card" style="border-color:#3fb950;"><div class="card-title">${getCardDisplayName(o)} <span class="card-cost">${o.cost}💎</span></div><div class="card-desc">${getCardDesc(o)}</div><button class="btn-main" style="background:#238636;text-align:center;margin-top:6px;margin-bottom:0;" onclick="pickLevelUpCard(${o.uid})">強化至 Lv.${o.lv + 2}</button></div>`;
+  });
+}
+
+function pickLevelUpCard(uid) {
+  const t = state.masterDeck.find(c => c.uid === uid);
+  if (t && t.lv + 1 < t.maxLv) t.lv++;
+  state.lvlUpUpgRem--; updateHUD();
+  if (state.lvlUpUpgRem > 0 && state.masterDeck.filter(c => c.lv + 1 < c.maxLv).length > 0) renderLevelUpCards();
+  else { document.getElementById('lvlup-upg-panel').style.display = 'none'; document.getElementById('lvlup-choices').style.display = 'block'; advanceLevelUpPick(); }
+}
+
+function advanceLevelUpPick() {
+  state.lvlUpPicksLeft--;
+  if (state.lvlUpPicksLeft > 0) document.getElementById('lvlup-msg').innerText = `✅ 已領取第 1 項獎勵！請再選擇 1 項晉升獎勵（剩餘 1 次選擇）：`;
+  else if (state.afterLevelUpCallback) state.afterLevelUpCallback();
+}
+
+function showRelicRewardScreen(title, after) {
+  hideAllScreens(); updateHUD();
+  document.getElementById('relic-reward-screen').style.display = 'block';
+  document.getElementById('relic-screen-title').innerText = title;
+  const choices = Object.values(DB.relics).filter(r => !state.player.relics.includes(r.name)).sort(() => Math.random() - 0.5).slice(0, 3);
+  const el = document.getElementById('relic-choices'); el.innerHTML = '';
+  choices.forEach(r => {
+    el.innerHTML += `<div class="modal-card" style="border-color:#bc8cff;margin-bottom:8px;"><div class="card-title" style="color:#d2a8ff;">🔮 ${r.name}</div><div class="card-desc">${r.desc}</div><button class="btn-main" onclick="pickRelic('${r.id}',${after})" style="background:#6e40c9;text-align:center;margin-top:6px;margin-bottom:0;">裝備遺物</button></div>`;
+  });
+}
+
+function pickRelic(id, after) {
+  const r = DB.relics[id]; state.player.relics.push(r.name);
+  if (r.key === 'overload') { state.player.extraDraw += r.val; state.player.discardBlastDmg += r.val2; }
+  else if (r.key === 'capacitor') { state.player.maxHand += r.val; state.player.extraDraw += r.val2; }
+  else if (r.key === 'overcharge') { state.player.maxHp += r.val; healPlayer(r.val); }
+  else state.player[r.key] += r.val;
+  updateHUD(); if (after) showRewardScreen(0, 0); else returnToMap();
+}
+
+function showRewardScreen(g, expGain = 0) {
+  hideAllScreens(); updateHUD();
+  document.getElementById('reward-screen').style.display = 'block';
+  let info = g > 0 ? `🪙 獲得 ${g} 星幣！` : '';
+  if (expGain > 0) info += ` ⭐ 獲得 ${expGain} EXP！`;
+  if (state.factionCode === 'TERRAN') { const h = Math.min(state.player.maxHp - state.player.hp, state.factionPassive); state.player.hp += h; info += ` ✨ 醫療艇回 ${h} 血！`; }
+  document.getElementById('reward-relic-msg').innerText = info; updateHUD();
+
+  const pool = Object.values(DB.cards).filter(c => (c.faction === state.factionCode || c.faction === 'NEUTRAL') && !c.isStarter);
+  const choices = [];
+  for (let i = 0; i < 3; i++) {
+    const roll = Math.random();
+    const targetRar = roll < 0.10 ? 'EPIC' : (roll < 0.40 ? 'RARE' : 'COMMON');
+    let subPool = pool.filter(c => c.rarity === targetRar && !choices.includes(c));
+    if (subPool.length === 0) subPool = pool.filter(c => !choices.includes(c));
+    if (subPool.length > 0) choices.push(subPool[Math.floor(Math.random() * subPool.length)]);
+  }
+
+  const el = document.getElementById('reward-cards'); el.innerHTML = '';
+  choices.forEach(c => {
+    const o = createCardObj(c.id, 0);
+    const borderCol = c.rarity === 'EPIC' ? '#d2a8ff' : (c.rarity === 'RARE' ? '#58a6ff' : '#f2cc60');
+    el.innerHTML += `<div class="modal-card" style="border-color:${borderCol};margin-bottom:8px;"><div class="card-title">${getCardDisplayName(o)} <span class="card-cost">${c.cost}💎</span></div><div class="card-desc">${getCardDesc(o)}</div><button class="btn-main" onclick="pickReward('${c.id}')" style="background:#9e6a03;text-align:center;margin-top:6px;margin-bottom:0;">加入牌組</button></div>`;
+  });
+}
+
+function pickReward(id) { state.masterDeck.push(createCardObj(id, 0)); returnToMap(); }
+function updateUI() {
+  updateHUD();
+  document.getElementById('enemy-name').innerText = state.enemy.name;
+  document.getElementById('enemy-hp').innerText = state.enemy.hp;
+  document.getElementById('enemy-max-hp').innerText = state.enemy.maxHp;
+  document.getElementById('enemy-shield').innerText = state.enemy.shield;
+  document.getElementById('enemy-armor').innerText = state.enemy.armor;
+  document.getElementById('enemy-intent').innerText = state.enemy.nextAction.text;
+  document.getElementById('player-armor').innerText = state.player.armor;
+  document.getElementById('player-energy').innerText = state.player.energy;
+  document.getElementById('player-max-energy').innerText = state.player.maxEnergy;
+  document.getElementById('hand-count').innerText = state.hand.length;
+  document.getElementById('max-hand').innerText = state.player.maxHand;
+
+  const bar = document.getElementById('player-buff-bar');
+  bar.innerHTML = '';
+  if (state.player.siegeDamage > 0) bar.innerHTML += `<span class="buff-tag">🔥 攻城:+${state.player.siegeDamage}傷</span>`;
+  if (state.player.autoTurretDmg > 0) bar.innerHTML += `<span class="buff-tag">⚡ 矩陣:+${state.player.autoTurretDmg}傷</span>`;
+  if (state.player.endTurnHeal > 0) bar.innerHTML += `<span class="buff-tag">💚 再生:+${state.player.endTurnHeal}血</span>`;
+  if (state.player.corrodeTurns > 0) bar.innerHTML += `<span class="debuff-tag">🧪 腐蝕(${state.player.corrodeTurns}回合)</span>`;
+
+  const handEl = document.getElementById('hand-area');
+  handEl.innerHTML = '';
+  state.hand.forEach((c, i) => {
+    const can = state.player.energy >= c.tempCost;
+    const row = document.createElement('div');
+    row.className = 'card-row';
+    const cls = c.id === 'curse_parasite' ? 'curse' : (c.lv > 0 ? 'upgraded' : '');
+    row.innerHTML = `
+      <button class="card-btn ${cls}" onclick="playCard(${i})" ${can ? '' : 'disabled'}>
+        <div class="card-title">${getCardDisplayName(c)} <span class="card-cost">${c.tempCost}💎</span></div>
+        <div class="card-desc">${getCardDesc(c)}</div>
+      </button>
+      <button class="btn-discard" onclick="manualDiscardCard(${i})" title="手動棄掉此牌">🗑️<br>棄牌</button>`;
+    handEl.appendChild(row);
+  });
+}
+
+autoLoadSettingFolder();
+</script>
+</body>
+</html>

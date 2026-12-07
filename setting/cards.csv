@@ -1,0 +1,122 @@
+ID,FACTION,IS_STARTER,RARITY,MAX_LV,NAME,COST,EXHAUST,EFFECT,BASE,STEP,EXTRA,DESC
+curse_parasite,CURSE,0,COMMON,1,🦠 異蟲寄生孢子,1,1,NONE,0,0,0,負面：消耗。花費1晶礦淨化移除（或棄掉）。
+neutral_1,NEUTRAL,0,COMMON,3,奈米生化凝膠,1,1,HEAL,8,3,0,消耗。回復 {V} 點生命值。
+neutral_2,NEUTRAL,0,COMMON,2,戰場廢料回收,0,1,DRAW_ENERGY,2,1,1,消耗。抽 {V} 張牌並獲 1 晶礦。
+neutral_3,NEUTRAL,0,COMMON,3,反應爐超頻,1,0,ENERGY_SELFHP,2,0,3,獲 2 點晶礦，失去 {E} 點生命。
+neutral_4,NEUTRAL,0,COMMON,3,軌道偏導力場,1,0,ARMOR_SHIELD,6,2,3,獲得 {V} 裝甲與 {E} 跨回合護盾。
+neutral_5,NEUTRAL,0,RARE,2,軌道電磁轟炸,2,1,EMP,14,4,0,消耗。摧毀敵方護盾裝甲並造成 {V} 傷害。
+neutral_6,NEUTRAL,0,RARE,2,自動防衛哨戒砲,1,1,SIEGE,5,2,0,永續(消耗)。每回合結束造成 {V} 傷害。
+neutral_7,NEUTRAL,0,COMMON,3,深空戰術雷達,1,0,ARMOR_NEXTDRAW,6,2,1,獲得 {V} 裝甲，下回合多抽 1 牌。
+neutral_8,NEUTRAL,0,RARE,2,軍用腎上腺素,0,0,STIM,1,0,2,失去 {E} 生命，獲 1 晶礦並抽 1 牌。
+neutral_9,NEUTRAL,0,EPIC,2,軌道磁軌狙擊,2,0,PIERCE,14,4,0,無視防禦造成 {V} 點真實傷害！
+neutral_10,NEUTRAL,0,COMMON,3,微型飛彈齊射,1,0,MULTI_DRAW,4,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
+neutral_11,NEUTRAL,0,COMMON,3,奈米修復矩陣,1,0,ARMOR_HEAL,5,2,4,獲得 {V} 裝甲，回復 {E} 生命。
+neutral_12,NEUTRAL,0,RARE,3,星際雇傭兵支援,2,0,DMG_ARMOR,11,3,7,造成 {V} 傷害並獲得 {E} 裝甲。
+neutral_13,NEUTRAL,0,RARE,2,緊急能量電池,1,1,DRAW_ARMOR,5,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
+neutral_14,NEUTRAL,0,EPIC,3,薩爾納加古代護符,1,0,SHIELD,6,2,0,恢復 {V} 點跨回合電漿護盾。
+terran_1,TERRAN,1,COMMON,3,陸戰隊齊射,1,0,DMG,6,2,0,造成 {V} 點傷害。
+terran_2,TERRAN,1,COMMON,3,部署碉堡,1,0,ARMOR,6,2,0,獲得 {V} 點裝甲。
+terran_3,TERRAN,1,COMMON,3,戰地醫療兵,1,0,ARMOR_HEAL,4,1,5,獲得 {V} 點裝甲，回復 {E} 生命。
+terran_4,TERRAN,1,COMMON,2,興奮劑,0,0,STIM,1,0,2,失去 {E} 生命，獲 1 晶礦並抽 1 牌。
+terran_5,TERRAN,1,RARE,2,攻城坦克架設,2,1,SIEGE,8,3,0,永續(消耗)。每回合結束造成 {V} 傷害。
+terran_6,TERRAN,0,COMMON,2,緊急空投醫療艙,1,1,HEAL_DRAW,12,4,1,消耗。回復 {V} 生命並抽 1 牌。
+terran_7,TERRAN,0,EPIC,2,大和砲轟擊,3,0,DMG,26,6,0,造成 {V} 點毀滅性傷害！
+terran_8,TERRAN,0,RARE,3,幽靈特務EMP,1,0,EMP,9,3,0,摧毀敵方裝甲與護盾，造成 {V} 傷。
+terran_9,TERRAN,0,COMMON,2,軌道補給空投,1,1,DRAW_ARMOR,4,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
+terran_10,TERRAN,0,RARE,3,雷神重裝突擊,2,0,DMG_ARMOR,12,3,8,造成 {V} 傷害並獲得 {E} 裝甲。
+terran_11,TERRAN,0,COMMON,3,寡婦雷埋伏,1,0,ARMOR_NEXTDRAW,5,2,1,獲得 {V} 點裝甲，下回合多抽 1 牌。
+terran_12,TERRAN,0,EPIC,2,幽靈狙擊爆頭,2,0,PIERCE,15,4,0,無視防禦造成 {V} 點真實傷害！
+terran_13,TERRAN,0,RARE,2,女妖隱形轟炸,2,0,MULTI_ARMOR,7,2,5,造成 {V} 傷害 2 次，獲 {E} 裝甲。
+terran_14,TERRAN,0,COMMON,3,惡狼火焰噴射,1,0,MULTI_DRAW,4,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
+terran_15,TERRAN,0,RARE,3,掠奪者震撼彈,2,0,ARMOR_BONUS_DMG,13,3,21,造成 {V} 傷(敵有甲則 {E} 傷)。
+terran_16,TERRAN,0,COMMON,3,維京戰機突襲,1,0,DMG_DRAW_ARMOR,7,2,4,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
+terran_17,TERRAN,0,RARE,2,渡鴉自動機砲,2,1,SIEGE,6,2,0,永續(消耗)。每回合結束造成 {V} 傷害。
+terran_18,TERRAN,0,EPIC,2,戰巡艦護盾矩陣,3,0,ARMOR_SHIELD,16,4,8,獲得 {V} 裝甲與 {E} 跨回合護盾。
+terran_19,TERRAN,0,COMMON,3,死神高爆手雷,1,0,DMG,8,2,0,造成 {V} 點傷害。
+terran_20,TERRAN,0,COMMON,3,解放者防空圈,2,0,DMG_ARMOR,11,3,9,造成 {V} 傷害並獲得 {E} 裝甲。
+terran_21,TERRAN,0,COMMON,3,颶風飛彈鎖定,1,0,MULTI_DRAW,5,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
+terran_22,TERRAN,0,RARE,3,戰狼機甲衝鋒,2,0,DMG_ARMOR,13,3,7,造成 {V} 傷害並獲得 {E} 裝甲。
+terran_23,TERRAN,0,RARE,2,醫療艇緊急撤離,1,1,HEAL_DRAW,14,4,1,消耗。回復 {V} 生命並抽 1 牌。
+terran_24,TERRAN,0,RARE,3,行星要塞裝甲,2,0,ARMOR,15,4,0,獲得 {V} 點厚重裝甲。
+terran_25,TERRAN,0,EPIC,2,核彈頭引導,3,1,DMG,32,8,0,消耗。造成 {V} 點核爆毀滅傷害！
+terran_26,TERRAN,0,COMMON,3,幽靈隱形力場,1,0,ARMOR_SHIELD,6,2,4,獲得 {V} 裝甲與 {E} 跨回合護盾。
+terran_27,TERRAN,0,COMMON,2,工程灣武器升級,1,1,DRAW_ENERGY,2,1,1,消耗。抽 {V} 張牌並獲 1 晶礦。
+terran_28,TERRAN,0,COMMON,3,兵營雙倍徵兵,1,0,MULTI_ARMOR,5,1,4,造成 {V} 傷害 2 次，獲 {E} 裝甲。
+terran_29,TERRAN,0,COMMON,3,重工廠裝甲強化,1,0,ARMOR_NEXTDRAW,7,2,1,獲得 {V} 點裝甲，下回合多抽 1 牌。
+terran_30,TERRAN,0,RARE,2,星港艦隊集結,2,0,DMG_DRAW,13,3,2,造成 {V} 點傷害，並抽 2 牌。
+terran_31,TERRAN,0,EPIC,2,奧丁主砲齊射,3,0,MULTI_ARMOR,12,3,10,造成 {V} 傷害 2 次，獲 {E} 裝甲。
+terran_32,TERRAN,0,RARE,3,泰坦機甲踩踏,2,0,ARMOR_BONUS_DMG,14,3,22,造成 {V} 傷(敵有甲則 {E} 傷)。
+terran_33,TERRAN,0,EPIC,2,電磁軌道狙擊,2,0,PIERCE,17,4,0,無視防禦造成 {V} 點真實傷害！
+terran_34,TERRAN,0,COMMON,2,精準空投補給,1,1,DRAW_ARMOR,6,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
+terran_35,TERRAN,0,COMMON,3,聯邦榮耀衝鋒,1,0,DMG_DRAW_ARMOR,8,2,5,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
+zerg_1,ZERG,1,COMMON,3,蟲群突襲,1,0,DMG_TOKEN,4,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
+zerg_token,TOKEN,1,COMMON,2,異化蟲,0,1,DMG,3,2,0,消耗。造成 {V} 點傷害。
+zerg_2,ZERG,1,COMMON,3,幾丁質甲殼,1,0,ARMOR_HEAL,5,2,3,獲得 {V} 裝甲，回復 {E} 生命。
+zerg_3,ZERG,1,RARE,2,菌毯吞噬,1,0,CONSUME_ARMOR,4,2,2,消耗手牌所有異化蟲，每張獲2晶礦與{V}甲。
+zerg_4,ZERG,1,COMMON,3,毒爆蟲自爆,1,1,DMG,16,4,0,消耗。造成 {V} 點高爆傷害。
+zerg_5,ZERG,0,RARE,2,蟲后注卵,1,0,SPAWN,3,1,0,將 {V} 張 0 費「異化蟲」加入手牌。
+zerg_6,ZERG,0,EPIC,2,蟲群之怒,2,0,HAND_DMG,4,1,0,手牌每有 1 張牌，造成 {V} 傷害。
+zerg_7,ZERG,0,COMMON,3,飛龍刃蟲彈射,1,0,MULTI_DRAW,5,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
+zerg_8,ZERG,0,COMMON,3,刺蛇酸液齊射,1,0,ARMOR_BONUS_DMG,9,2,15,造成 {V} 傷(敵有甲則 {E} 傷)。
+zerg_9,ZERG,0,RARE,2,寄生王蟲空襲,2,0,DMG_TOKEN,10,4,2,造成 {V} 傷，獲 2 張「異化蟲」。
+zerg_10,ZERG,0,RARE,2,蟲后輸血進化,1,0,CONSUME_HEAL,4,2,0,消耗手牌所有異化蟲，每張回 {V} 血。
+zerg_11,ZERG,0,COMMON,3,蟑螂酸液再生,1,0,ARMOR_HEAL,6,2,4,獲得 {V} 裝甲並回復 {E} 生命。
+zerg_12,ZERG,0,EPIC,2,雷獸巨鎌衝撞,3,0,DMG_ARMOR,20,5,10,造成 {V} 傷害並獲得 {E} 裝甲。
+zerg_13,ZERG,0,RARE,2,潛伏者地刺伏擊,2,0,PIERCE,14,4,0,無視防禦造成 {V} 點真實傷害！
+zerg_14,ZERG,0,RARE,2,飛蛇麻痺毒雲,1,0,EMP,8,3,0,摧毀敵方護盾裝甲並造成 {V} 傷害。
+zerg_15,ZERG,0,RARE,2,蟲群宿主孵化,2,1,SIEGE,7,3,0,永續(消耗)。每回合結束造成 {V} 傷害。
+zerg_16,ZERG,0,COMMON,3,腐化飛蟲酸液,2,0,DMG_DRAW_ARMOR,11,3,6,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
+zerg_17,ZERG,0,COMMON,2,感染者神經增生,1,1,DRAW_ENERGY,2,1,1,消耗。抽 {V} 張牌並獲得 1 晶礦。
+zerg_18,ZERG,0,COMMON,3,異化蟲腎上腺素,1,0,DMG_TOKEN,6,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
+zerg_19,ZERG,0,RARE,3,破壞者腐蝕膽汁,2,0,ARMOR_BONUS_DMG,13,3,22,造成 {V} 傷(敵有甲則 {E} 傷)。
+zerg_20,ZERG,0,COMMON,2,蟲苔腫瘤擴張,1,0,SPAWN,2,1,0,將 {V} 張 0 費「異化蟲」加入手牌。
+zerg_21,ZERG,0,COMMON,3,孵化池突變,1,0,ARMOR_NEXTDRAW,6,2,1,獲得 {V} 裝甲，下回合多抽 1 牌。
+zerg_22,ZERG,0,COMMON,3,脊針爬行蟲,1,0,DMG_ARMOR,7,2,5,造成 {V} 傷害並獲得 {E} 裝甲。
+zerg_23,ZERG,0,COMMON,3,孢子爬行蟲,1,0,ARMOR_SHIELD,6,2,3,獲得 {V} 裝甲與 {E} 護盾。
+zerg_24,ZERG,0,EPIC,2,利維坦酸液雨,3,0,MULTI_DRAW,11,3,2,造成 {V} 傷害 2 次，抽 1 張牌。
+zerg_25,ZERG,0,COMMON,2,王蟲運輸空投,1,1,DRAW_ARMOR,5,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
+zerg_26,ZERG,0,RARE,2,擬態幼蟲滲透,0,0,STIM,1,0,2,失去 {E} 生命，獲 1 晶礦並抽 1 牌。
+zerg_27,ZERG,0,COMMON,2,坑道蟲奇襲,2,0,DMG_DRAW,13,3,2,造成 {V} 點傷害，並抽 2 牌。
+zerg_28,ZERG,0,EPIC,2,兇猛雷獸踐踏,3,0,DMG,27,6,0,造成 {V} 點巨獸踐踏傷害！
+zerg_29,ZERG,0,RARE,2,劇毒爆蟲滾動,2,1,DMG,22,5,0,消耗。造成 {V} 點毀滅酸液爆破！
+zerg_30,ZERG,0,COMMON,3,飛龍螺旋突擊,1,0,MULTI_ARMOR,4,1,4,造成 {V} 傷害 2 次，獲 {E} 裝甲。
+zerg_31,ZERG,0,COMMON,3,刺蛇密集穿刺,2,0,MULTI_DRAW,8,2,2,造成 {V} 傷害 2 次，抽 1 張牌。
+zerg_32,ZERG,0,EPIC,2,蟲群狂熱基因,2,0,HAND_DMG,5,1,0,手牌每有 1 張牌，造成 {V} 傷害。
+zerg_33,ZERG,0,COMMON,3,異蟲再生外殼,1,0,ARMOR_HEAL,7,2,5,獲得 {V} 裝甲，回復 {E} 生命。
+zerg_34,ZERG,0,EPIC,2,主宰精神衝擊,2,0,PIERCE,16,4,0,無視防禦造成 {V} 點真實傷害！
+zerg_35,ZERG,0,RARE,2,蟲巢終極進化,2,1,HEAL_DRAW,15,4,1,消耗。回復 {V} 生命並抽 1 牌。
+protoss_1,PROTOSS,1,COMMON,3,幽能光刃,1,0,DMG,7,2,0,造成 {V} 點傷害。
+protoss_2,PROTOSS,1,COMMON,3,護盾充能器,1,0,SHIELD,5,2,0,恢復 {V} 點跨回合電漿護盾。
+protoss_3,PROTOSS,1,RARE,2,折躍門充能,1,0,WARP_DRAW,2,1,2,抽 {V} 牌，手牌最高費卡減 2 費。
+protoss_4,PROTOSS,1,EPIC,2,航空母艦攔截機,3,0,CARRIER,5,1,4,造成 {V} 傷 4 次(盾>15則 6 次)。
+protoss_5,PROTOSS,0,RARE,2,高階聖堂幽能風暴,2,0,DMG_DRAW,14,4,2,造成 {V} 點傷害，並抽 2 牌。
+protoss_6,PROTOSS,0,RARE,3,不朽者剛毅護盾,2,0,ARMOR_SHIELD,10,3,6,獲得 {V} 裝甲與 {E} 護盾。
+protoss_7,PROTOSS,0,EPIC,2,執政官能量融合,1,0,SHIELD_DMG,0,6,0,造成等同目前「護盾 + {V}」的傷害。
+protoss_8,PROTOSS,0,RARE,3,虛空輝光艦稜鏡,2,0,ARMOR_BONUS_DMG,15,3,25,造成 {V} 傷(敵有甲則 {E} 傷)。
+protoss_9,PROTOSS,0,COMMON,3,狂熱者雙刃衝鋒,1,0,MULTI_SHIELD,5,1,3,造成 {V} 傷害 2 次，獲 {E} 護盾。
+protoss_10,PROTOSS,0,COMMON,3,追獵者閃現突襲,1,0,DMG_DRAW_ARMOR,8,2,4,造成 {V} 傷，抽 1 牌獲 {E} 甲。
+protoss_11,PROTOSS,0,RARE,2,巨像熱能射線,3,0,MULTI_SHIELD,11,3,8,造成 {V} 傷害 2 次，獲 {E} 盾。
+protoss_12,PROTOSS,0,EPIC,2,黑暗聖堂暗影斬,2,0,PIERCE,16,4,0,無視防禦造成 {V} 點真實傷害！
+protoss_13,PROTOSS,0,COMMON,3,哨兵守護力場,1,0,ARMOR_SHIELD,5,2,4,獲得 {V} 裝甲與 {E} 護盾。
+protoss_14,PROTOSS,0,COMMON,3,鳳凰戰機脈衝砲,1,0,MULTI_DRAW,5,1,2,造成 {V} 傷害 2 次，抽 1 張牌。
+protoss_15,PROTOSS,0,EPIC,2,暴風艦動能轟擊,3,0,DMG,25,6,0,造成 {V} 點超遠程毀滅傷害！
+protoss_16,PROTOSS,0,COMMON,3,使徒幽能轉移,1,0,DMG_DRAW_ARMOR,7,2,5,造成 {V} 傷，抽 1 牌獲 {E} 甲。
+protoss_17,PROTOSS,0,RARE,2,裂光球淨化新星,2,1,EMP,16,4,0,消耗。摧毀敵方護盾裝甲並造成 {V} 傷。
+protoss_18,PROTOSS,0,EPIC,2,聖母艦星界庇護,3,1,ARMOR_SHIELD,15,4,15,消耗。獲得 {V} 裝甲與 {E} 跨回合護盾。
+protoss_19,PROTOSS,0,COMMON,3,先知艦脈衝光束,1,0,MULTI_SHIELD,6,1,3,造成 {V} 傷害 2 次，獲 {E} 護盾。
+protoss_20,PROTOSS,0,COMMON,2,折躍稜鏡投送,1,1,DRAW_ENERGY,2,1,1,消耗。抽 {V} 張牌並獲 1 晶礦。
+protoss_21,PROTOSS,0,COMMON,3,機械製造廠增援,2,0,DMG_ARMOR,12,3,8,造成 {V} 傷害並獲得 {E} 裝甲。
+protoss_22,PROTOSS,0,COMMON,2,星際之門艦隊,2,0,DMG_DRAW,13,3,2,造成 {V} 點傷害，並抽 2 牌。
+protoss_23,PROTOSS,0,COMMON,3,凱達林水晶超載,1,0,SHIELD,8,3,0,恢復 {V} 點跨回合電漿護盾。
+protoss_24,PROTOSS,0,COMMON,3,光影議會升級,1,0,ARMOR_NEXTDRAW,6,2,1,獲得 {V} 裝甲，下回合多抽 1 牌。
+protoss_25,PROTOSS,0,RARE,2,執政官心靈震爆,2,0,PIERCE,15,4,0,無視防禦造成 {V} 點真實傷害！
+protoss_26,PROTOSS,0,COMMON,3,狂熱者衝鋒陷陣,1,0,DMG,9,2,0,造成 {V} 點光刃傷害。
+protoss_27,PROTOSS,0,COMMON,3,追獵者空間折躍,1,0,SHIELD,7,2,0,恢復 {V} 點跨回合電漿護盾。
+protoss_28,PROTOSS,0,RARE,3,不朽者重砲齊射,2,0,ARMOR_BONUS_DMG,14,3,24,造成 {V} 傷(敵有甲則 {E} 傷)。
+protoss_29,PROTOSS,0,RARE,2,巨像橫掃千軍,3,0,DMG,26,6,0,造成 {V} 點高熱毀滅傷害！
+protoss_30,PROTOSS,0,COMMON,3,虛空艦雙重稜鏡,2,0,MULTI_DRAW,8,2,2,造成 {V} 傷害 2 次，抽 1 張牌。
+protoss_31,PROTOSS,0,COMMON,3,鳳凰重力光束,1,0,EMP,8,3,0,摧毀敵方護盾裝甲並造成 {V} 傷。
+protoss_32,PROTOSS,0,RARE,2,暴風艦超遠程砲,2,1,SIEGE,8,3,0,永續(消耗)。每回合結束造成 {V} 傷害。
+protoss_33,PROTOSS,0,COMMON,2,聖母艦時間扭曲,2,1,HEAL_DRAW,14,4,1,消耗。回復 {V} 生命並抽 1 牌。
+protoss_34,PROTOSS,0,EPIC,2,黃金艦隊集結,3,0,CARRIER,6,1,4,造成 {V} 傷 4 次(盾>15則 6 次)。
+protoss_35,PROTOSS,0,EPIC,2,星靈榮耀審判,2,0,SHIELD_DMG,5,6,0,造成等同目前「護盾 + {V}」的傷害。
