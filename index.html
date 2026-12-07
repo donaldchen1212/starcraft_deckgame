@@ -272,7 +272,7 @@ function createCardObj(id, lv = 0) { const b = DB.cards[id]; return { id: b.id, 
 function getCardDisplayName(c) {
   const b = DB.cards[c.id];
   const rTag = b.rarity === 'EPIC' ? '🟪[史詩] ' : (b.rarity === 'RARE' ? '🟦[稀有] ' : '');
-  const lvTag = b.maxLv === 1 ? '' : (c.lv > 0 ? ` +${c.lv} (Lv.${c.lv+1}/${b.maxLv})` : ` (Lv.1/${b.maxLv})`);
+  const lvTag = b.maxLv <= 1 ? '' : (c.lv > 0 ? ` +${c.lv} (Lv.${c.lv+1}/${b.maxLv})` : ` (Lv.1/${b.maxLv})`);
   return `${rTag}${b.name}${lvTag}`;
 }
 function log(msg) { const el = document.getElementById('log'); if (el) el.innerHTML = `<div>> ${msg}</div>` + el.innerHTML; }
