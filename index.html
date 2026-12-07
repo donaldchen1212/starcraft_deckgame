@@ -65,6 +65,17 @@
   </div>
 </div>
 
+<div id="save-modal" onclick="if(event.target===this) closeSaveModal()" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(1,4,9,0.88); z-index:1001; padding:16px;">
+  <div class="modal-content" style="border-color:#3fb950;">
+    <div class="stat-row">
+      <h2 style="margin:0; color:#7ee787;">💾 選擇要覆蓋儲存的欄位</h2>
+      <button onclick="closeSaveModal()" style="background:#da3633; color:#fff; border:none; padding:6px 14px; border-radius:6px; cursor:pointer; font-weight:bold;">✕ 關閉</button>
+    </div>
+    <p style="font-size:0.85em; color:#8b949e; margin:6px 0 10px 0;">（註：請在路線地圖或整補畫面進行存檔，戰鬥中無法存檔）</p>
+    <div id="save-slots-modal"></div>
+  </div>
+</div>
+
 <div id="top-hud" class="box" style="display:none; padding:9px 12px; border-color:#388bfd;">
   <div class="stat-row">
     <span><strong id="hud-faction" style="color:#58a6ff;">指揮官</strong> <span style="color:#7ee787; font-weight:bold; margin-left:6px;">⭐ Lv.<span id="hud-lv">1</span> (EXP: <span id="hud-exp">0</span>/<span id="hud-max-exp">100</span>)</span></span>
@@ -75,6 +86,7 @@
     <button class="btn-pile" onclick="openDeckModal('MASTER')">📚 完整牌組 (<span id="hud-deck-count">0</span>)</button>
     <button class="btn-pile" onclick="openDeckModal('DRAW')">🎴 抽牌堆 (<span id="hud-draw-count">0</span>)</button>
     <button class="btn-pile" onclick="openDeckModal('DISCARD')">🗑️ 棄牌堆 (<span id="hud-discard-count">0</span>)</button>
+    <button class="btn-pile" style="border-color:#3fb950; color:#7ee787;" onclick="openSaveModal()">💾 存檔進度</button>
     <button class="btn-pile" style="border-color:#8b949e; color:#8b949e;" onclick="returnToTitle()">🏠 返回主頁</button>
   </div>
 </div>
@@ -84,6 +96,10 @@
     <strong style="color:#79c0ff;">📂 外部設定檔載入狀態（目標資料夾：<code>setting/</code>）</strong>
     <p id="load-status" style="font-size:0.84em; color:#f2cc60; margin:6px 0;">正在嘗試自動讀取 setting/ 資料夾內的 6 份 CSV...</p>
     <label class="btn-pile" style="background:#238636; border-color:#2ea043; color:#fff; cursor:pointer;">📁 手動全選匯入 setting/ 資料夾內的 CSV 檔 (Ctrl+A 全選 6 份)<input type="file" accept=".csv" multiple style="display:none;" onchange="handleManualFiles(event)"></label>
+  </div>
+  <div style="background:#0d1117; border:1px solid #3fb950; padding:10px; border-radius:8px; margin-bottom:12px;">
+    <strong style="color:#7ee787;">💾 指揮官遠征存檔欄位（點擊讀取進度）</strong>
+    <div id="save-slots-home" style="margin-top:8px;"></div>
   </div>
   <h2>選擇指揮官陣營</h2>
   <div id="faction-buttons"></div>
@@ -318,7 +334,12 @@ function generateMap(act) {
   return map;
 }
 
-function returnToTitle() { hideAllScreens(); document.getElementById('top-hud').style.display = 'none'; document.getElementById('faction-select').style.display = 'block'; }
+function returnToTitle() {
+  hideAllScreens();
+  document.getElementById('top-hud').style.display = 'none';
+  document.getElementById('faction-select').style.display = 'block';
+  renderSaveSlotsHome();
+}
 
 function startGame(factionId) {
   const f = DB.factions.find(x => x.id === factionId);
@@ -805,6 +826,110 @@ function updateUI() {
     handEl.appendChild(row);
   });
 }
+
+ const SAVE_PREFIX = 'star_rogue_save_slot_';
+
+function getSaveSlotData(slot) {
+  try {
+    const raw = localStorage.getItem(SAVE_PREFIX + slot);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function renderSaveSlotsHome() {
+  const el = document.getElementById('save-slots-home');
+  if (!el) return;
+  el.innerHTML = '';
+  for (let i = 1; i <= 3; i++) {
+    const data = getSaveSlotData(i);
+    if (data) {
+      el.innerHTML += `
+        <div style="display:flex; gap:6px; margin-bottom:6px;">
+          <button class="btn-main" style="margin-bottom:0; border-color:#3fb950;" onclick="loadGameFromSlot(${i})">
+            <strong style="color:#7ee787;">📂 欄位 ${i}：【${data.player.faction}】Lv.${data.player.lv}</strong>
+            <span style="float:right; font-size:0.8em; color:#8b949e;">${data.savedAt}</span><br>
+            <span style="font-size:0.83em; color:#c9d1d9;">進度：第 ${data.currentAct}/3 層 - 第 ${data.currentStage}/10 關 | ❤️ ${data.player.hp}/${data.player.maxHp} | 🪙 ${data.player.gold}</span>
+          </button>
+          <button onclick="deleteSaveSlot(${i})" style="background:#21262d; border:1px solid #f85149; color:#ff7b72; border-radius:8px; padding:0 12px; cursor:pointer; font-weight:bold;">刪除</button>
+        </div>`;
+    } else {
+      el.innerHTML += `<div style="padding:8px 10px; border:1px dashed #30363d; border-radius:8px; margin-bottom:6px; color:#8b949e; font-size:0.85em;">📭 欄位 ${i}：尚無存檔紀錄</div>`;
+    }
+  }
+}
+function openSaveModal() {
+  if (document.getElementById('battle-screen').style.display === 'block') {
+    alert('⚠️ 戰鬥進行中無法存檔，請在結束戰鬥回到路線地圖後再存檔！');
+    return;
+  }
+  const el = document.getElementById('save-slots-modal');
+  el.innerHTML = '';
+  for (let i = 1; i <= 3; i++) {
+    const data = getSaveSlotData(i);
+    const info = data
+      ? `【${data.player.faction}】Lv.${data.player.lv} (第${data.currentAct}層-${data.currentStage}關) - ${data.savedAt}`
+      : '空白欄位';
+    el.innerHTML += `
+      <button class="btn-main" onclick="saveGameToSlot(${i})" style="border-color:#3fb950;">
+        <strong style="color:#7ee787;">💾 存入欄位 ${i}</strong><br>
+        <span style="font-size:0.85em; color:#8b949e;">目前狀態：${info}</span>
+      </button>`;
+  }
+  document.getElementById('save-modal').style.display = 'block';
+}
+
+function closeSaveModal() {
+  document.getElementById('save-modal').style.display = 'none';
+}
+function saveGameToSlot(slot) {
+  const now = new Date();
+  const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const payload = {
+    savedAt: timeStr,
+    factionCode: state.factionCode,
+    factionPassive: state.factionPassive,
+    currentAct: state.currentAct,
+    currentStage: state.currentStage,
+    removeCost: state.removeCost,
+    shopUpgradeCost: state.shopUpgradeCost,
+    map: state.map,
+    player: state.player,
+    masterDeck: state.masterDeck
+  };
+  localStorage.setItem(SAVE_PREFIX + slot, JSON.stringify(payload));
+  closeSaveModal();
+  renderSaveSlotsHome();
+  alert(`✅ 已成功將進度儲存至【欄位 ${slot}】！`);
+}
+function loadGameFromSlot(slot) {
+  if (!DB.factions.length) {
+    alert('⚠️ 請先等待 setting/ 設定檔載入完成再讀取存檔！');
+    return;
+  }
+  const data = getSaveSlotData(slot);
+  if (!data) return;
+  state = {
+    ...data,
+    drawPile: [],
+    discardPile: [],
+    exhaustPile: [],
+    hand: []
+  };
+  document.getElementById('faction-select').style.display = 'none';
+  document.getElementById('top-hud').style.display = 'block';
+  renderMap();
+  alert(`📂 已讀取【欄位 ${slot}】的遠征進度！`);
+}
+
+function deleteSaveSlot(slot) {
+  if (!confirm(`確定要刪除【欄位 ${slot}】的存檔紀錄嗎？此動作無法復原。`)) return;
+  localStorage.removeItem(SAVE_PREFIX + slot);
+  renderSaveSlotsHome();
+}
+
+renderSaveSlotsHome();
 
 autoLoadSettingFolder();
 </script>
