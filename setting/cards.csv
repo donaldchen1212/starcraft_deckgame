@@ -49,7 +49,7 @@ terran_32,TERRAN,0,RARE,3,泰坦機甲踩踏,2,0,ARMOR_BONUS_DMG,14,3,22,造成 
 terran_33,TERRAN,0,EPIC,2,電磁軌道狙擊,2,0,PIERCE,17,4,0,無視防禦造成 {V} 點真實傷害！
 terran_34,TERRAN,0,COMMON,2,精準空投補給,1,1,DRAW_ARMOR,6,3,2,消耗。抽 2 張牌並獲得 {V} 裝甲。
 terran_35,TERRAN,0,COMMON,3,聯邦榮耀衝鋒,1,0,DMG_DRAW_ARMOR,8,2,5,造成 {V} 傷，抽 1 牌獲 {E} 裝甲。
-zerg_1,ZERG,1,COMMON,3,蟲群突襲,1,0,DMG_TOKEN,6,2,1,造成 {V} 傷害，獲 1 張「異化蟲」。
+zerg_1,ZERG,1,COMMON,3,蟲群突襲,1,0,DMG_TOKEN,6,0,1,造成 {V} 傷害，獲 {E} 張「異化蟲」。
 zerg_token,TOKEN,1,COMMON,1,異化蟲,0,1,DMG,4,0,0,消耗。造成 {V} 點傷害。
 zerg_2,ZERG,1,COMMON,3,酸液利爪,1,0,DMG_ARMOR,5,2,5,造成 {V} 點傷害並獲得 {E} 點裝甲。
 zerg_3,ZERG,1,RARE,2,菌毯吞噬,1,0,CONSUME_ARMOR,5,2,2,消耗手牌所有異化蟲，每張獲2晶礦與{V}甲。
