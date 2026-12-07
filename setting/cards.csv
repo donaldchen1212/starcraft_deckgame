@@ -87,7 +87,7 @@ zerg_34,ZERG,0,EPIC,2,主宰精神衝擊,2,0,PIERCE,18,4,0,無視防禦造成 {V
 zerg_35,ZERG,0,RARE,2,蟲巢終極進化,2,1,HEAL_DRAW,15,4,1,消耗。回復 {V} 生命並抽 1 牌。
 protoss_1,PROTOSS,1,COMMON,3,幽能光刃,1,0,DMG,7,2,0,造成 {V} 點傷害。
 protoss_2,PROTOSS,1,COMMON,3,護盾充能器,1,0,SHIELD,5,2,0,恢復 {V} 點跨回合電漿護盾。
-protoss_3,PROTOSS,1,RARE,2,折躍門充能,1,0,WARP_DRAW,2,1,2,抽 {V} 牌，手牌最高費卡減 2 費。
+protoss_3,PROTOSS,1,RARE,2,折躍門充能,1,0,WARP_DRAW,2,0,1,抽 {V} 牌，手牌最高費的 {E} 張卡減 2 費。
 protoss_4,PROTOSS,1,EPIC,2,航空母艦攔截機,3,0,CARRIER,5,1,4,造成 {V} 傷 4 次(盾>15則 6 次)。
 protoss_5,PROTOSS,0,RARE,2,高階聖堂幽能風暴,2,0,DMG_DRAW,14,4,2,造成 {V} 點傷害，並抽 2 牌。
 protoss_6,PROTOSS,0,RARE,3,不朽者剛毅護盾,2,0,ARMOR_SHIELD,10,3,6,獲得 {V} 裝甲與 {E} 護盾。
