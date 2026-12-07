@@ -633,7 +633,11 @@ function endTurn() {
 
 function checkBattleEnd() {
   if (state.enemy.hp <= 0) {
-    updateUI(); if (state.player.winHeal > 0) healPlayer(state.player.winHeal);
+    if (state.player.shield > 0) {
+      state.player.shield = Math.floor(state.player.shield * 0.5);
+    }
+    updateUI();
+    if (state.player.winHeal > 0) healPlayer(state.player.winHeal);
     const isElite = state.currentNodeType === 'ELITE' || state.currentNodeType === 'BOSS';
     const globalStep = (state.currentAct - 1) * 10 + state.currentStage;
     const diffMult = 1 + (globalStep - 1) * (DB.config.FLOOR_SCALE || 0.09);
@@ -654,21 +658,15 @@ function checkBattleEnd() {
       if (state.currentNodeType === 'BOSS') {
         if (state.currentAct >= 3) { alert('👑 傳奇誕生！你已征服全部 3 層（共 30 關）星系防線！'); returnToTitle(); }
         else showRelicRewardScreen(`👑 擊敗第 ${state.currentAct} 層霸主！獲 ${g} 星幣 & ${expGain} EXP`, true);
-      } else if (state.currentNodeType === 'ELITE') {
-        showRelicRewardScreen(`💀 擊敗菁英！獲 ${g} 星幣 & ${expGain} EXP`, true);
-      } else {
-        showRewardScreen(g, expGain);
-      }
+      } else if (state.currentNodeType === 'ELITE') showRelicRewardScreen(`💀 擊敗菁英！獲 ${g} 星幣 & ${expGain} EXP`, true);
+      else showRewardScreen(g, expGain);
     };
 
     if (leveledUp) { state.afterLevelUpCallback = nextStep; setTimeout(() => showLevelUpScreen(expGain), 300); }
     else setTimeout(nextStep, 300);
     return true;
   }
-  if (state.player.hp <= 0) {
-    updateUI(); setTimeout(() => { alert('💀 指揮官陣亡！即將返回主頁面重新開始。'); returnToTitle(); }, 150);
-    return true;
-  }
+  if (state.player.hp <= 0) { updateUI(); setTimeout(() => { alert('💀 指揮官陣亡！即將返回主頁面重新開始。'); returnToTitle(); }, 150); return true; }
   return false;
 }
 function showLevelUpScreen(expGain) {
