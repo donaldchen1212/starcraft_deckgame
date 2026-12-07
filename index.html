@@ -198,7 +198,7 @@ async function autoLoadSettingFolder() {
   const files = ['factions.csv','cards.csv','relics.csv','enemies.csv','config.csv','events.csv'];
   for (const f of files) {
     try {
-      const res = await fetch(`setting/${f}`);
+            const res = await fetch(`setting/${f}?t=${Date.now()}`, { cache: 'no-store' });
       if (res.ok) loadedFiles[f] = await res.text();
     } catch (e) {}
   }
@@ -278,7 +278,7 @@ function createCardObj(id, lv = 0) { const b = DB.cards[id]; return { id: b.id, 
 function getCardDisplayName(c) {
   const b = DB.cards[c.id];
   const rTag = b.rarity === 'EPIC' ? '🟪[史詩] ' : (b.rarity === 'RARE' ? '🟦[稀有] ' : '');
-  const noLv = b.maxLv <= 1 || isNaN(b.maxLv) || c.id === 'zerg_token' || c.id === 'curse_parasite';
+  const noLv = b.maxLv <= 1 || isNaN(b.maxLv) || c.id === 'zerg_token' || b.name.includes('異化蟲') || b.name.includes('寄生孢子');
   const lvTag = noLv ? '' : (c.lv > 0 ? ` +${c.lv} (Lv.${c.lv+1}/${b.maxLv})` : ` (Lv.1/${b.maxLv})`);
   return `${rTag}${b.name}${lvTag}`;
 }
