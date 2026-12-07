@@ -233,11 +233,12 @@ function getCardDesc(cObj) {
   let e = (b.effect === 'ENERGY_SELFHP' || b.effect === 'STIM')
     ? Math.max(0, b.extra - cObj.lv)
     : (b.extra + cObj.lv * Math.max(1, Math.floor(b.step / 2)));
-  if (b.effect === 'DMG_TOKEN') {
+  if (b.effect === 'DMG_TOKEN' || b.effect === 'WARP_DRAW') {
     e = b.extra + cObj.lv;
   }
   return b.desc.replace('{V}', v).replace('{E}', e);
 }
+
 
 function executeCardEffect(cardObj) {
   const b = DB.cards[cardObj.id], lv = cardObj.lv;
